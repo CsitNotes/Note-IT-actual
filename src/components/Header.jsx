@@ -1,0 +1,105 @@
+import { useEffect, useId, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
+import './Header.css'
+
+const NAV = [
+  { label: 'Courses', to: '/#courses' },
+  { label: 'Resources', to: '/#resources' },
+  { label: 'About', to: '/#how-it-works' },
+]
+
+export default function Header() {
+  const [open, setOpen] = useState(false)
+  const menuId = useId()
+  const { status, user } = useAuth()
+
+  // Escape closes the menu.
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  return (
+    <header className="site-header">
+      <div className="wrap site-header__bar">
+        <Link to="/" className="brand" aria-label="Note-IT home">
+          <img src="/logo.svg" alt="" width="40" height="40" />
+          <span>Note-IT</span>
+        </Link>
+
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls={menuId}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
+
+        <nav
+          id={menuId}
+          className="site-nav"
+          data-open={open}
+          aria-label="Main"
+          onClick={(e) => {
+            // Close the mobile menu after choosing a link.
+            if (e.target.closest('a')) setOpen(false)
+          }}
+        >
+          <ul>
+            {NAV.map((item) => (
+              <li key={item.label}>
+                <Link to={item.to}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="site-nav__account" aria-label="Account">
+            {status === 'loading' && (
+              <li>
+                <span
+                  className="skeleton"
+                  role="status"
+                  aria-label="Checking sign-in"
+                  style={{ width: '9rem', height: '2.5rem' }}
+                />
+              </li>
+            )}
+            {status === 'signedIn' && (
+              <>
+                {user?.isAdmin && (
+                  <li>
+                    <Link to="/admin/notes">Add a note</Link>
+                  </li>
+                )}
+                {user?.name && (
+                  <li>
+                    <span className="site-nav__user">{user.name}</span>
+                  </li>
+                )}
+              </>
+            )}
+            {status !== 'loading' && status !== 'signedIn' && (
+              <>
+                <li>
+                  <Link to="/sign-in">Sign in</Link>
+                </li>
+                <li>
+                  <Link className="btn btn--primary site-nav__cta" to="/sign-up">
+                    Sign up
+                  </Link>
+                </li>
+              </>
+            )}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  )
+}

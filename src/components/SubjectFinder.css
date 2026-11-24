@@ -1,0 +1,134 @@
+/* Outer radius 12px, 8px padding: inner rows use 12 - 8 = 4px */
+.finder {
+  --pad: 0.5rem;
+  --inner: max(0px, calc(var(--radius-outer) - var(--pad)));
+  padding: var(--pad);
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-outer);
+  box-shadow: var(--shadow-lift);
+}
+
+.finder__title {
+  padding: 1rem 1rem 0.75rem;
+  font-size: var(--text-lg);
+  color: var(--navy);
+}
+
+.finder__search {
+  position: relative;
+  margin-inline: 0.5rem;
+}
+
+.finder__search input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 3rem 0.5rem 2.75rem;
+  border: 2px solid var(--text-muted);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+}
+
+.finder__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.finder__icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  display: flex;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.finder__clear {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.finder__clear:hover {
+  background: var(--ice);
+}
+
+.finder__status {
+  padding: 0.75rem 1rem 0.5rem;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.finder__list {
+  display: grid;
+  gap: var(--pad);
+}
+
+.finder__list a {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.125rem 0.75rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--inner);
+  background: var(--paper);
+  color: var(--navy);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.finder__list a:hover {
+  background: var(--ice);
+}
+
+.finder__code {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.finder__name {
+  font-weight: 600;
+}
+
+.finder__where {
+  grid-column: 2;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.finder__empty {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: 1rem;
+  color: var(--text-muted);
+}
+
+.finder__more {
+  padding: 0.75rem 1rem 0.5rem;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 40rem) {
+  .finder__list a {
+    grid-template-columns: 5.5rem 1fr auto;
+    align-items: baseline;
+  }
+
+  .finder__where {
+    grid-column: 3;
+  }
+}

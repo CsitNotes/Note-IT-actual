@@ -1,0 +1,70 @@
+import { Link, useNavigate } from 'react-router-dom'
+import { signIn } from '../api/auth'
+import { useAuth } from '../auth/useAuth'
+import { Notice, PasswordField, TextField } from '../components/forms/Fields'
+import { useForm } from '../components/forms/useForm'
+import { validateSignIn } from '../lib/validation'
+import './AuthPage.css'
+
+const MESSAGES = {
+  notReady:
+    'Sign in is not available yet. The accounts service is not connected to this site, so nothing was sent.',
+  rejected: 'The email or password is incorrect. Check them and try again.',
+}
+
+export default function SignIn() {
+  const navigate = useNavigate()
+  const { refresh } = useAuth()
+
+  const form = useForm({
+    initial: { email: '', password: '' },
+    validate: validateSignIn,
+    messages: MESSAGES,
+    submit: async (values) => {
+      await signIn(values)
+      await refresh()
+      navigate('/')
+    },
+  })
+  const busy = form.status === 'submitting'
+
+  return (
+    <section className="wrap auth">
+      <h1>Sign in</h1>
+      <p className="auth__lede">Sign in to your Note-IT account.</p>
+
+      <form className="form" onSubmit={form.onSubmit} noValidate aria-busy={busy}>
+        {form.formError && <Notice tone="error">{form.formError}</Notice>}
+
+        <TextField
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          value={form.values.email}
+          onChange={(e) => form.set('email', e.target.value)}
+          error={form.errors.email}
+          disabled={busy}
+        />
+        <PasswordField
+          label="Password"
+          name="password"
+          autoComplete="current-password"
+          value={form.values.password}
+          onChange={(e) => form.set('password', e.target.value)}
+          error={form.errors.password}
+          disabled={busy}
+        />
+
+        <button type="submit" className="btn btn--primary" disabled={busy}>
+          {busy && <span className="btn__spinner" aria-hidden="true" />}
+          {busy ? 'Signing in…' : 'Sign in'}
+        </button>
+      </form>
+
+      <p className="auth__switch">
+        New to Note-IT? <Link to="/sign-up">Create an account</Link>
+      </p>
+    </section>
+  )
+}

@@ -1,0 +1,47 @@
+/* Sign in, sign up and admin pages: one narrow, left-aligned column */
+.auth {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.auth > * {
+  max-width: 30rem;
+}
+
+.auth h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--navy);
+}
+
+.auth__lede {
+  margin-block: var(--space-1) var(--space-4);
+  color: var(--text-muted);
+}
+
+.auth__switch {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+}
+
+.auth__switch a {
+  color: var(--blue);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.auth__done {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  justify-items: start;
+}
+
+.auth--wide > * {
+  max-width: 40rem;
+}
+
+.auth__locked {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  justify-items: start;
+}

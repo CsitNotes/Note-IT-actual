@@ -1,0 +1,43 @@
+// Client-side checks are for quick feedback only. The backend stays the source of truth.
+
+export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+
+export const PASSWORD_MIN_LENGTH = 8
+
+export function validateSignIn({ email, password }) {
+  const errors = {}
+  if (!email.trim()) errors.email = 'Enter your email address.'
+  else if (!isEmail(email)) errors.email = 'Enter a valid email address, like name@example.com.'
+  if (!password) errors.password = 'Enter your password.'
+  return errors
+}
+
+export function validateSignUp({ name, email, password, confirmPassword }) {
+  const errors = {}
+  if (!name.trim()) errors.name = 'Enter your full name.'
+  if (!email.trim()) errors.email = 'Enter your email address.'
+  else if (!isEmail(email)) errors.email = 'Enter a valid email address, like name@example.com.'
+  if (!password) errors.password = 'Create a password.'
+  else if (password.length < PASSWORD_MIN_LENGTH) {
+    errors.password = `Use at least ${PASSWORD_MIN_LENGTH} characters.`
+  }
+  if (!confirmPassword) errors.confirmPassword = 'Repeat your password.'
+  else if (confirmPassword !== password) errors.confirmPassword = 'Passwords do not match.'
+  return errors
+}
+
+// PROVISIONAL: PDF only, matching the notes in the draft site. Confirm accepted
+// file types and size limit with the backend team.
+export function validateNote({ course, semester, subjectCode, resourceType, title, file }) {
+  const errors = {}
+  if (!course) errors.course = 'Choose a course.'
+  if (!semester) errors.semester = 'Choose a semester.'
+  if (!subjectCode) errors.subjectCode = 'Choose a subject.'
+  if (!resourceType) errors.resourceType = 'Choose a resource type.'
+  if (!title.trim()) errors.title = 'Enter a title.'
+  if (!file) errors.file = 'Choose a PDF file to upload.'
+  else if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+    errors.file = 'The file must be a PDF.'
+  }
+  return errors
+}

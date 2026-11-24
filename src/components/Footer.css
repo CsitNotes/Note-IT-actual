@@ -1,0 +1,77 @@
+.site-footer {
+  background: var(--navy);
+  color: var(--ice);
+  padding-block: var(--space-5) var(--space-3);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.site-footer .brand--light {
+  color: var(--white);
+}
+
+/* The logo's dark blues need a light backing on navy */
+.site-footer .brand--light img {
+  padding: 5px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+
+.site-footer__brand p {
+  margin-top: var(--space-1);
+  max-width: 28ch;
+  color: var(--ice);
+}
+
+.site-footer h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-base);
+  letter-spacing: 0;
+  color: var(--white);
+}
+
+.site-footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ice);
+  text-underline-offset: 0.25em;
+}
+
+.site-footer li a:hover {
+  color: var(--white);
+}
+
+.site-footer__legal {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.site-footer__legal p {
+  padding-top: var(--space-2);
+  border-top: 1px solid rgb(224 242 254 / 0.3);
+}
+
+@media (max-width: 47.99rem) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer {
+    padding-top: var(--space-4);
+  }
+}
+
+@media (min-width: 48rem) {
+  .site-footer__grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
