@@ -150,7 +150,7 @@
   grid-template-columns: repeat(3, auto);
   justify-content: start;
   gap: var(--space-3);
-  margin: var(--space-3) 0 0;
+  margin: var(--space-3) 0;
   padding-block: var(--space-2);
   border-block: var(--border);
 }
@@ -319,6 +319,7 @@
 /* Semester cards */
 .sem-cards {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -361,22 +362,7 @@
   letter-spacing: -0.02em;
 }
 
-.sem-card__count {
-  grid-column: 1;
-  color: var(--blue);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.sem-card__names {
-  grid-column: 1;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-}
-
 .sem-card__go {
-  grid-column: 2;
-  grid-row: 1 / span 3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -412,8 +398,13 @@
 
 @media (min-width: 40rem) {
   .sem-cards {
-    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
+  }
+}
+
+@media (min-width: 56rem) {
+  .sem-cards {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -462,7 +453,7 @@
 
 .subject-row {
   display: grid;
-  grid-template-columns: 6rem 1fr auto;
+  grid-template-columns: 6rem 1fr;
   gap: var(--space-2);
   padding-block: 1rem;
   border-bottom: var(--border);
@@ -484,10 +475,14 @@
   font-weight: 600;
 }
 
-.subject-row__notes {
+.subject-row__text {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.subject-row__desc {
   color: var(--text-muted);
   font-size: var(--text-sm);
-  text-align: right;
 }
 
 .sem-step {
@@ -508,7 +503,7 @@
 
 @media (min-width: 56rem) {
   .subject-row {
-    grid-template-columns: 8rem 1fr auto;
+    grid-template-columns: 8rem 1fr;
   }
 }
 
@@ -519,16 +514,15 @@
   }
 
   .sem-card a {
-    padding: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .sem-card__title {
+    font-size: 1.25rem;
   }
 
   .subject-row {
     grid-template-columns: 5rem 1fr;
-  }
-
-  .subject-row__notes {
-    grid-column: 2;
-    text-align: left;
   }
 
   .sem-step .btn {

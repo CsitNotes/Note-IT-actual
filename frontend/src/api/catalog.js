@@ -1,99 +1,141 @@
 // Course catalogue: courses, semesters and subjects (read only).
 //
+// The shapes follow the API contract draft (docs/api-contract.md, PR #33):
+//   GET /api/courses/                          -> [{ id, name, description }]
+//   GET /api/courses/{course_id}/semesters/    -> [{ id, number }]
+//   GET /api/semesters/{semester_id}/subjects/ -> [{ id, code, name, description }]
+//
 // Two sources, chosen by VITE_DATA_SOURCE:
-//   unset or "local"   Course, semester and subject names come from src/data/courses.js
-//                      (ported from the draft site). That is real catalogue data. There are
-//                      no note counts here, because no real ones exist yet.
-//   "api"              Calls the backend through request(). Needs the endpoints in
-//                      api/endpoints.js to be filled in by the backend team.
+//   unset or "local"  A stand-in for those three endpoints, built from src/data/courses.js
+//                     (real course, semester and subject names from the draft site).
+//                     Its ids are made up for local use only and are not database ids.
+//   "api"             The real backend, through request().
 //
-// The pages only call getCourses, getCourse and getSemester, so switching sources
-// changes nothing else.
+// Both sources return the contract's shapes, so switching is one setting and the
+// code below it does not change.
 //
-// Shapes the pages expect (the API source must return the same):
-//   getCourses()          -> [{ slug, number, short, field, fullName, path,
-//                               semesterCount, subjectCount, firstSemesterNames? }]
-//   getCourse(slug)       -> { ...course above, semesters: [{ number, subjectCount, subjectNames?, noteCount? }] }
-//   getSemester(slug, n)  -> { course: { slug, short, fullName, path }, number, semesterCount,
-//                              subjects: [{ code, name, noteCount? }] }
-//
-// ASSUMPTION TO CONFIRM WITH THE BACKEND: the field names above, and that note counts
-// are provided per subject (pages show counts only when present). If the backend uses other names, map them in apiSource only.
+// The pages use URLs like /courses/bcsit/semester/3. The course slug is its name in
+// lower case, and the semester is its number. This file looks up the ids the API needs.
 
-import { COURSES, COURSE_LIST } from '../data/courses'
+import { COURSE_LIST } from '../data/courses'
 import { request } from './client'
-import { NotFoundError } from './errors'
+import { ApiError, NotFoundError } from './errors'
 
 export const isLocalData = import.meta.env.VITE_DATA_SOURCE !== 'api'
 
-// ---- local source -------------------------------------------------------
+// ---- local stand-in for the three endpoints --------------------------------
 
-function summary(course) {
+function buildLocalTables() {
+  const courses = []
+  const semesters = []
+  const subjects = new Map()
+  let semesterId = 0
+  let subjectId = 0
+  COURSE_LIST.forEach((course, ci) => {
+    courses.push({ id: ci + 1, name: course.short, description: course.fullName })
+    course.semesters.forEach((list, si) => {
+      semesterId += 1
+      semesters.push({ id: semesterId, course: ci + 1, number: si + 1 })
+      subjects.set(
+        semesterId,
+        list.map(([code, name]) => ({ id: ++subjectId, code, name })),
+      )
+    })
+  })
+  return { courses, semesters, subjects }
+}
+
+const local = (() => {
+  const tables = buildLocalTables()
   return {
-    slug: course.slug,
-    number: course.number,
-    short: course.short,
-    field: course.field,
-    fullName: course.fullName,
-    path: course.path,
-    semesterCount: course.semesters.length,
-    subjectCount: course.semesters.reduce((n, s) => n + s.length, 0),
-    firstSemesterNames: course.semesters[0].map(([, name]) => name),
+    async courses() {
+      return tables.courses
+    },
+    async courseSemesters({ course_id: id }) {
+      if (!tables.courses.some((c) => c.id === id)) throw new NotFoundError(`course ${id}`)
+      return tables.semesters.filter((s) => s.course === id).map(({ id: sid, number }) => ({ id: sid, number }))
+    },
+    async semesterSubjects({ semester_id: id }) {
+      const list = tables.subjects.get(id)
+      if (!list) throw new NotFoundError(`semester ${id}`)
+      return list
+    },
+  }
+})()
+
+// ---- one call path for both sources ------------------------------------------
+
+async function call(name, params) {
+  if (isLocalData) return local[name](params)
+  try {
+    return await request(name, { params })
+  } catch (error) {
+    // The contract says 404 means the course or semester does not exist.
+    if (error instanceof ApiError && error.status === 404) throw new NotFoundError(name)
+    throw error
   }
 }
 
-const findCourse = (slug) => {
-  if (!Object.hasOwn(COURSES, slug)) throw new NotFoundError(`course ${slug}`)
-  return COURSES[slug]
+const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+let coursesPromise
+// Courses with their semesters. Kept for the visit so each page does not repeat the calls.
+function loadCourses() {
+  coursesPromise ??= (async () => {
+    const courses = await call('courses')
+    return Promise.all(
+      courses.map(async (c) => {
+        const semesters = await call('courseSemesters', { course_id: c.id })
+        const slug = slugOf(c.name)
+        return {
+          id: c.id,
+          slug,
+          short: c.name,
+          fullName: c.description,
+          path: `/courses/${slug}`,
+          semesters: [...semesters].sort((a, b) => a.number - b.number),
+        }
+      }),
+    )
+  })().catch((error) => {
+    coursesPromise = undefined
+    throw error
+  })
+  return coursesPromise
 }
 
-const localSource = {
-  async getCourses() {
-    return COURSE_LIST.map(summary)
-  },
+const summary = ({ semesters, ...course }) => ({ ...course, semesterCount: semesters.length })
 
-  async getCourse(slug) {
-    const course = findCourse(slug)
-    return {
-      ...summary(course),
-      semesters: course.semesters.map((subjects, i) => ({
-        number: i + 1,
-        subjectCount: subjects.length,
-        subjectNames: subjects.map(([, name]) => name),
-      })),
-    }
-  },
-
-  async getSemester(slug, number) {
-    const course = findCourse(slug)
-    const n = Number(number)
-    if (!Number.isInteger(n) || n < 1 || n > course.semesters.length) {
-      throw new NotFoundError(`semester ${number}`)
-    }
-    return {
-      course: { slug: course.slug, short: course.short, fullName: course.fullName, path: course.path },
-      number: n,
-      semesterCount: course.semesters.length,
-      subjects: course.semesters[n - 1].map(([code, name]) => ({
-        code,
-        name,
-      })),
-    }
-  },
+async function findCourse(slug) {
+  const course = (await loadCourses()).find((c) => c.slug === slug)
+  if (!course) throw new NotFoundError(`course ${slug}`)
+  return course
 }
 
-// ---- api source ----------------------------------------------------------
+// ---- what the pages call ---------------------------------------------------
 
-// Throws BackendNotReadyError until the endpoints exist. Returns the response as is:
-// it must already match the shapes at the top of this file.
-const apiSource = {
-  getCourses: () => request('courses'),
-  getCourse: (slug) => request('course', { params: { slug } }),
-  getSemester: (slug, number) => request('semester', { params: { slug, semester: number } }),
+// -> [{ id, slug, short, fullName, path, semesterCount }]
+export async function getCourses() {
+  return (await loadCourses()).map(summary)
 }
 
-const source = isLocalData ? localSource : apiSource
+// -> { id, slug, short, fullName, path, semesterCount, semesters: [{ id, number }] }
+export async function getCourse(slug) {
+  const course = await findCourse(slug)
+  return { ...summary(course), semesters: course.semesters }
+}
 
-export const getCourses = () => source.getCourses()
-export const getCourse = (slug) => source.getCourse(slug)
-export const getSemester = (slug, number) => source.getSemester(slug, number)
+// -> { course: { slug, short, fullName, path }, number, semesterCount,
+//      subjects: [{ id, code, name, description? }] }
+export async function getSemester(slug, number) {
+  const course = await findCourse(slug)
+  const semester = course.semesters.find((s) => String(s.number) === String(number))
+  if (!semester) throw new NotFoundError(`semester ${number}`)
+  const subjects = await call('semesterSubjects', { semester_id: semester.id })
+  return {
+    course: { slug: course.slug, short: course.short, fullName: course.fullName, path: course.path },
+    number: semester.number,
+    semesterCount: course.semesters.length,
+    subjects,
+  }
+}

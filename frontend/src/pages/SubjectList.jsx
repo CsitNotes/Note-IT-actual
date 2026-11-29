@@ -77,14 +77,12 @@ export default function SubjectList() {
         {sem && sem.subjects.length > 0 && (
           <ul className="subject-list">
             {sem.subjects.map((s, i) => (
-              <li key={s.code + s.name} className="subject-row" style={{ '--i': Math.min(i, 10) }}>
+              <li key={s.id} className="subject-row" style={{ '--i': Math.min(i, 10) }}>
                 <span className="subject-row__code num">{s.code}</span>
-                <span className="subject-row__name">{s.name}</span>
-                {s.noteCount != null && (
-                  <span className="subject-row__notes num">
-                    {s.noteCount === 0 ? 'No notes yet' : `${s.noteCount} notes`}
-                  </span>
-                )}
+                <span className="subject-row__text">
+                  <span className="subject-row__name">{s.name}</span>
+                  {s.description && <span className="subject-row__desc">{s.description}</span>}
+                </span>
               </li>
             ))}
           </ul>

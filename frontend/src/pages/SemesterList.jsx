@@ -9,19 +9,12 @@ import { semesterPath } from '../lib/paths'
 import { useAsync } from '../lib/useAsync'
 import './Catalog.css'
 
-function names(list = []) {
-  const shown = list.slice(0, 3).join(', ')
-  return list.length > 3 ? `${shown} and ${list.length - 3} more` : shown
-}
-
 function Loading() {
   return (
     <ul className="sem-cards" role="status" aria-label="Loading semesters">
       {[0, 1, 2, 3].map((i) => (
         <li key={i} className="sem-card sem-card--loading">
           <span className="skeleton" style={{ width: '50%', height: '1.75rem' }} />
-          <span className="skeleton" style={{ width: '30%', height: '1rem' }} />
-          <span className="skeleton" style={{ width: '90%', height: '1rem' }} />
         </li>
       ))}
     </ul>
@@ -56,7 +49,7 @@ export default function SemesterList() {
             <>
               <p>{course.fullName}</p>
               <p className="catalog__meta num">
-                {course.semesterCount} semesters · {course.subjectCount} subjects
+                {course.semesterCount} semesters
               </p>
             </>
           )}
@@ -73,11 +66,6 @@ export default function SemesterList() {
                 <li key={sem.number} className="sem-card" style={{ '--i': i }}>
                   <Link to={semesterPath(course.path, sem.number)}>
                     <span className="sem-card__title">Semester {sem.number}</span>
-                    <span className="sem-card__count num">
-                      {sem.subjectCount} subjects
-                      {sem.noteCount != null && <> · {sem.noteCount} notes</>}
-                    </span>
-                    {sem.subjectNames && <span className="sem-card__names">{names(sem.subjectNames)}</span>}
                     <span className="sem-card__go" aria-hidden="true">
                       <Icon name="arrow" size={20} />
                     </span>

@@ -52,18 +52,33 @@ The backend has no API routes yet (only `/admin/`). We need:
 6. **Course and subject data**: the UI uses `src/data/courses.js`, ported from the draft site. Confirm whether the backend will own this data.
 7. **CORS** for the frontend origin, if the API is on a different origin.
 
-## Course pages
+## Course pages (issue #3)
 
 - `/courses`: course list. `/courses/:slug`: semester list. `/courses/:slug/semester/:number`: subject list.
-- Old links like `/courses/bcsit?sem=3` redirect to the new semester path.
-- Subject rows are not links yet. Notes and note counts need the backend; the pages show a count only when the data has one.
+- The slug is the course name in lower case (`BCSIT` becomes `bcsit`). Old links like `/courses/bcsit?sem=3` redirect to the new semester path.
+- All three pages show loading skeletons, a friendly error with Try again, and "Page not found" for unknown courses or semesters.
+- Subject rows are not links yet. Notes belong to issue #9 (resource list).
 
 ## Course data source
 
-Course, semester and subject pages read through `src/api/catalog.js`.
+Pages read through `src/api/catalog.js`, which follows the API contract draft (`docs/api-contract.md`, PR #33):
 
-- Default (`VITE_DATA_SOURCE` unset or `local`): names and semesters come from `src/data/courses.js`, ported from the draft site. This is real catalogue data. There are no note counts, because no real ones exist.
-- `VITE_DATA_SOURCE=api`: calls the backend. The `courses`, `course` and `semester` endpoints in `src/api/endpoints.js` are `null` until the backend team fills them in, so pages show "Course data is not connected to the backend yet" with a retry button. Response shapes are listed at the top of `catalog.js` and need backend confirmation.
+- `GET /api/courses/`
+- `GET /api/courses/{course_id}/semesters/`
+- `GET /api/semesters/{semester_id}/subjects/`
+
+`VITE_DATA_SOURCE` picks the source:
+
+- Unset or `local` (default): a stand-in for those three endpoints, built from `src/data/courses.js`. The course, semester and subject names are real, from the draft site. The ids are made up for local use and are not database ids.
+- `api`: calls the backend. Set `VITE_API_BASE_URL` (for example `http://localhost:8000`). The backend must also allow this site's origin (CORS, issue #17).
+
+What the pages need that the contract does not give (ask the backend team if wanted):
+
+- Subject counts per semester or course. The pages show none for now.
+- A search endpoint. The header subject search only appears with local data, because it searches the local lists.
+- The course `name` must match the URL slug people use (`BCSIT`, `BBA`). The home page links to `/courses/bcsit` and `/courses/bba`.
+
+The home page's course cards still use the local lists. They will move to the API when its data is ready.
 
 ## Design reference
 

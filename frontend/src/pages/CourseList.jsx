@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { getCourses } from '../api/catalog'
+import { getCourses, isLocalData } from '../api/catalog'
 import Breadcrumb from '../components/Breadcrumb'
 import CatalogState from '../components/CatalogState'
 import CountUp from '../components/CountUp'
@@ -12,10 +12,12 @@ import './Catalog.css'
 // Page text, not backend data, so it stays here keyed by course slug.
 const COPY = {
   bcsit: {
+    field: 'Computer Science & IT',
     about:
       'Programming, databases, networks, AI and software engineering, with management and communication subjects alongside.',
   },
   bba: {
+    field: 'Business Administration',
     about:
       'Finance, marketing, human resources, economics and organisational strategy, with business law and communication.',
   },
@@ -36,9 +38,9 @@ function Loading() {
 }
 
 function CourseCard({ course, index }) {
-  const { slug, short, field, fullName, path, semesterCount, subjectCount, firstSemesterNames = [] } = course
+  const { slug, short, fullName, path, semesterCount } = course
   const copy = COPY[slug]
-  const years = semesterCount / 2
+  const years = semesterCount % 2 === 0 ? semesterCount / 2 : null
   const countDelay = 300 + index * 90
 
   return (
@@ -50,37 +52,26 @@ function CourseCard({ course, index }) {
       <h2 id={`course-${slug}`} className="course-card__name">
         {short}
       </h2>
-      <p className="course-card__field">{field}</p>
+      {copy?.field && <p className="course-card__field">{copy.field}</p>}
       <p className="course-card__full">{fullName}</p>
       {copy && <p className="course-card__about">{copy.about}</p>}
 
       <dl className="course-card__stats num">
-        <div className="course-card__stat">
-          <dt>years</dt>
-          <dd>
-            <CountUp value={years} delay={countDelay} />
-          </dd>
-        </div>
+        {years !== null && (
+          <div className="course-card__stat">
+            <dt>years</dt>
+            <dd>
+              <CountUp value={years} delay={countDelay} />
+            </dd>
+          </div>
+        )}
         <div className="course-card__stat">
           <dt>semesters</dt>
           <dd>
             <CountUp value={semesterCount} delay={countDelay} />
           </dd>
         </div>
-        <div className="course-card__stat">
-          <dt>subjects</dt>
-          <dd>
-            <CountUp value={subjectCount} delay={countDelay} />
-          </dd>
-        </div>
       </dl>
-
-      {firstSemesterNames.length > 0 && (
-        <p className="course-card__start">
-          Semester 1 starts with {firstSemesterNames.slice(0, 3).join(', ')}
-          {firstSemesterNames.length > 3 && <> and {firstSemesterNames.length - 3} more</>}.
-        </p>
-      )}
 
       <Link className="btn btn--primary course-card__open" to={path}>
         Open {short}
@@ -105,7 +96,7 @@ export default function CourseList() {
             <h1>Courses</h1>
             <p className="catalog__lede">Search for a subject, or open a course to see its semesters.</p>
           </div>
-          <SubjectFinder compact />
+          {isLocalData && <SubjectFinder compact />}
         </div>
       </header>
 
