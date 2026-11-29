@@ -19,6 +19,10 @@ function readError(data) {
   return { message: '', fieldErrors }
 }
 
+function fillPath(path, params) {
+  return path.replace(/\{(\w+)\}/g, (_, key) => encodeURIComponent(params[key] ?? ''))
+}
+
 /**
  * The only place the frontend calls the backend.
  * `name` is a key of ENDPOINTS. Pass `json` or `form` (FormData) as the body.
@@ -27,7 +31,7 @@ function readError(data) {
  * tokens are carried (cookies, CSRF header, bearer token). Do not store tokens
  * in localStorage. Add the agreed mechanism in this file only.
  */
-export async function request(name, { json, form } = {}) {
+export async function request(name, { json, form, params = {} } = {}) {
   const endpoint = ENDPOINTS[name]
   if (!endpoint) throw new BackendNotReadyError(name)
 
@@ -41,7 +45,7 @@ export async function request(name, { json, form } = {}) {
 
   let response
   try {
-    response = await fetch(API_BASE_URL + endpoint.path, init)
+    response = await fetch(API_BASE_URL + fillPath(endpoint.path, params), init)
   } catch {
     throw new ApiError({
       status: 0,

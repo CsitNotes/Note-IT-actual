@@ -3,11 +3,13 @@ import { AuthProvider } from './auth/AuthContext'
 import ErrorBoundary from './components/ErrorBoundary'
 import Layout from './components/Layout'
 import AdminNotes from './pages/AdminNotes'
-import CoursePage from './pages/CoursePage'
+import CourseList from './pages/CourseList'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import SemesterList from './pages/SemesterList'
 import SignIn from './pages/SignIn'
 import SignUp from './pages/SignUp'
+import SubjectList from './pages/SubjectList'
 
 export default function App() {
   return (
@@ -16,7 +18,9 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="courses/:slug" element={<CoursePage />} />
+            <Route path="courses" element={<CourseList />} />
+            <Route path="courses/:slug" element={<SemesterList />} />
+            <Route path="courses/:slug/semester/:number" element={<SubjectList />} />
             <Route path="sign-in" element={<SignIn />} />
             <Route path="sign-up" element={<SignUp />} />
             <Route path="admin/notes" element={<AdminNotes />} />

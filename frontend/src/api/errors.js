@@ -16,3 +16,11 @@ export class ApiError extends Error {
     this.fieldErrors = fieldErrors
   }
 }
+
+// The course, semester or subject asked for does not exist.
+export class NotFoundError extends Error {
+  constructor(what) {
+    super(`Not found: ${what}`)
+    this.name = 'NotFoundError'
+  }
+}

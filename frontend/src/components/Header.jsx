@@ -4,7 +4,7 @@ import { useAuth } from '../auth/useAuth'
 import './Header.css'
 
 const NAV = [
-  { label: 'Courses', to: '/#courses' },
+  { label: 'Courses', to: '/courses' },
   { label: 'Resources', to: '/#resources' },
   { label: 'About', to: '/#how-it-works' },
 ]

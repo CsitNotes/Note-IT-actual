@@ -1,15 +1,9 @@
 import { Link } from 'react-router-dom'
-import Icon from '../components/Icon'
+import CourseRow from '../components/CourseRow'
 import SubjectFinder from '../components/SubjectFinder'
 import { COURSES, COURSE_LIST } from '../data/courses'
 import { countSubjects } from '../lib/subjects'
 import './Home.css'
-
-// Plain descriptions drawn from the real subject lists in src/data/courses.js.
-const ABOUT = {
-  bcsit: 'Programming, databases and networks, with the management subjects around them.',
-  bba: 'Management, accounting, marketing and finance, with business law and communication.',
-}
 
 const STEPS = [
   {
@@ -86,40 +80,22 @@ export default function Home() {
             Each course runs eight semesters. Pick one to see its subjects.
           </p>
           <ul className="course-list">
-            {COURSE_LIST.map((c) => {
-              const first = c.semesters[0]
-              const shown = first.slice(0, 3).map(([, name]) => name)
-              const more = first.length - shown.length
-              const meta = `${c.semesters.length} semesters · ${countSubjects(c)} subjects`
-              return (
-                <li key={c.slug}>
-                  <Link
-                    to={c.path}
-                    className={`course-row course-row--${c.slug}`}
-                    aria-label={`${c.short}, ${c.field}. ${meta}.`}
-                  >
-                    <span className="course-row__number num" aria-hidden="true">
-                      {c.number}
-                    </span>
-                    <span className="course-row__main">
-                      <span className="course-row__name">{c.short}</span>
-                      <span className="course-row__field">{c.field}</span>
-                    </span>
-                    <span className="course-row__info">
-                      <span className="course-row__about">{ABOUT[c.slug]}</span>
-                      <span className="course-row__meta num">{meta}</span>
-                      <span className="course-row__first">
-                        Semester 1: {shown.join(', ')}
-                        {more > 0 && <> and {more} more</>}
-                      </span>
-                    </span>
-                    <span className="course-row__go" aria-hidden="true">
-                      <Icon name="arrow" size={22} />
-                    </span>
-                  </Link>
-                </li>
-              )
-            })}
+            {COURSE_LIST.map((c) => (
+              <li key={c.slug}>
+                <CourseRow
+                  course={{
+                    slug: c.slug,
+                    number: c.number,
+                    short: c.short,
+                    field: c.field,
+                    path: c.path,
+                    semesterCount: c.semesters.length,
+                    subjectCount: countSubjects(c),
+                    firstSemesterNames: c.semesters[0].map(([, name]) => name),
+                  }}
+                />
+              </li>
+            ))}
           </ul>
         </div>
       </section>

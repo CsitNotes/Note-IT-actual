@@ -20,7 +20,7 @@ export const COURSES = {
       [
         ['ENG 112', 'Business Communication'],
         ['MTH 114', 'Mathematics II'],
-        ['CMP 174', 'Digital Systems'],
+        ['CMP 174', 'Digital System'],
         ['CMP 175', 'Object-Oriented Programming'],
         ['CMP 176', 'Data Structure and Algorithm'],
         ['PRJ 181', 'Project I'],
@@ -62,6 +62,7 @@ export const COURSES = {
       [
         ['MGT 424', 'Innovation and Entrepreneurship'],
         ['LAW 422', 'Legal Aspects of Business and Technology'],
+        ['INT 494', 'Internship'],
       ],
     ],
   },
