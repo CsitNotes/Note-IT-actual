@@ -55,3 +55,24 @@ class CatalogEndpointTests(TestCase):
         self.assertEqual(self.client.get(reverse('semester-list', args=[empty_course.id])).json(), [])
         empty_semester = Semester.objects.create(course=empty_course, number=2)
         self.assertEqual(self.client.get(reverse('subject-list', args=[empty_semester.id])).json(), [])
+
+
+class CorsHeaderTests(TestCase):
+    def test_allowed_origin_gets_cors_header(self):
+        response = self.client.get(reverse('course-list'), HTTP_ORIGIN='http://localhost:5173')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Access-Control-Allow-Origin'], 'http://localhost:5173')
+
+    def test_preflight_from_allowed_origin(self):
+        response = self.client.options(
+            reverse('course-list'),
+            HTTP_ORIGIN='http://127.0.0.1:5173',
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD='GET',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Access-Control-Allow-Origin'], 'http://127.0.0.1:5173')
+
+    def test_disallowed_origin_gets_no_cors_header(self):
+        response = self.client.get(reverse('course-list'), HTTP_ORIGIN='https://example.com')
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('Access-Control-Allow-Origin', response)
