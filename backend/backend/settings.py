@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'courses',
     'users',
+    'feedback',
 ]
 
 MIDDLEWARE = [
