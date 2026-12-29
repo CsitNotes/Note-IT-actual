@@ -1,32 +1,51 @@
+import { clearToken, getToken, saveToken } from '../auth/token'
 import { request } from './client'
 import { ENDPOINTS } from './endpoints'
 
-// PROVISIONAL FIELD NAMES. Confirm with the backend team before enabling.
-// They are only used once the matching ENDPOINTS entry is filled in.
+// Fields and responses follow docs/api-contract.md.
+// Sign in and sign up return { token, user }. The token is saved so later
+// calls can send it in the Authorization header.
 
-export function signIn({ email, password }) {
-  return request('signIn', { json: { email, password } })
+export async function signIn({ login, password }) {
+  const data = await request('signIn', { json: { login: login.trim(), password } })
+  saveToken(data?.token)
+  return data
 }
 
-export function signUp({ name, email, password }) {
-  return request('signUp', { json: { name, email, password } })
+export async function signUp({ username, email, password }) {
+  const data = await request('signUp', {
+    json: { username: username.trim(), email: email.trim(), password },
+  })
+  saveToken(data?.token)
+  return data
 }
 
 export const isCurrentUserAvailable = () => Boolean(ENDPOINTS.currentUser)
 
+function toUser(data) {
+  if (!data) return null
+  return { id: data.id, username: data.username, email: data.email }
+}
+
 // Returns the signed-in user, or null when signed out (HTTP 401/403).
-// CONTRACT NEEDED: the response shape and which field marks an admin.
 export async function getCurrentUser() {
+  if (!getToken()) return null
   try {
-    const data = await request('currentUser')
-    return {
-      name: data?.name ?? '',
-      // Safe default: nobody is treated as admin until the backend defines how
-      // admins are identified. Replace with the real field.
-      isAdmin: false,
-    }
+    return toUser(await request('currentUser'))
   } catch (err) {
-    if (err.status === 401 || err.status === 403) return null
+    if (err.status === 401 || err.status === 403) {
+      clearToken()
+      return null
+    }
     throw err
+  }
+}
+
+// After a successful login, the browser keeps the token until logout or a 401.
+export async function signOut() {
+  try {
+    if (getToken()) await request('signOut')
+  } finally {
+    clearToken()
   }
 }

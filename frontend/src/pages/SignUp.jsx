@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { signUp } from '../api/auth'
+import { useAuth } from '../auth/useAuth'
 import { Notice, PasswordField, TextField } from '../components/forms/Fields'
 import { useForm } from '../components/forms/useForm'
 import { PASSWORD_MIN_LENGTH, validateSignUp } from '../lib/validation'
@@ -11,28 +12,21 @@ const MESSAGES = {
 }
 
 export default function SignUp() {
+  const navigate = useNavigate()
+  const { refresh } = useAuth()
+
   const form = useForm({
-    initial: { name: '', email: '', password: '', confirmPassword: '' },
+    initial: { username: '', email: '', password: '', confirmPassword: '' },
     validate: validateSignUp,
     messages: MESSAGES,
     // The confirmation field is checked here and is not sent to the backend.
-    submit: ({ name, email, password }) => signUp({ name, email, password }),
+    submit: async ({ username, email, password }) => {
+      await signUp({ username, email, password })
+      await refresh()
+      navigate('/')
+    },
   })
   const busy = form.status === 'submitting'
-
-  if (form.status === 'success') {
-    return (
-      <section className="wrap auth">
-        <h1>Account created</h1>
-        <div className="auth__done">
-          <Notice tone="success">Your account is ready. Sign in to continue.</Notice>
-          <Link className="btn btn--primary" to="/sign-in">
-            Go to sign in
-          </Link>
-        </div>
-      </section>
-    )
-  }
 
   return (
     <section className="wrap auth">
@@ -43,12 +37,13 @@ export default function SignUp() {
         {form.formError && <Notice tone="error">{form.formError}</Notice>}
 
         <TextField
-          label="Full name"
-          name="name"
-          autoComplete="name"
-          value={form.values.name}
-          onChange={(e) => form.set('name', e.target.value)}
-          error={form.errors.name}
+          label="Username"
+          name="username"
+          autoComplete="username"
+          hint="You will use this to sign in."
+          value={form.values.username}
+          onChange={(e) => form.set('username', e.target.value)}
+          error={form.errors.username}
           disabled={busy}
         />
         <TextField

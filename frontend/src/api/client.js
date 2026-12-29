@@ -1,3 +1,4 @@
+import { getToken } from '../auth/token'
 import { ENDPOINTS } from './endpoints'
 import { ApiError, BackendNotReadyError } from './errors'
 
@@ -26,16 +27,17 @@ function fillPath(path, params) {
 /**
  * The only place the frontend calls the backend.
  * `name` is a key of ENDPOINTS. Pass `json` or `form` (FormData) as the body.
- *
- * NOT DECIDED BY THE BACKEND YET, so not implemented here: how sessions or
- * tokens are carried (cookies, CSRF header, bearer token). Do not store tokens
- * in localStorage. Add the agreed mechanism in this file only.
+ * Logged-in calls carry `Authorization: Token <token>` as agreed in the contract.
  */
 export async function request(name, { json, form, params = {} } = {}) {
   const endpoint = ENDPOINTS[name]
   if (!endpoint) throw new BackendNotReadyError(name)
 
-  const init = { method: endpoint.method, headers: { Accept: 'application/json' } }
+  const headers = { Accept: 'application/json' }
+  const token = getToken()
+  if (token) headers.Authorization = `Token ${token}`
+
+  const init = { method: endpoint.method, headers }
   if (json !== undefined) {
     init.headers['Content-Type'] = 'application/json'
     init.body = JSON.stringify(json)

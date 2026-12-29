@@ -9,7 +9,7 @@ import './AuthPage.css'
 const MESSAGES = {
   notReady:
     'Sign in is not available yet. The accounts service is not connected to this site, so nothing was sent.',
-  rejected: 'The email or password is incorrect. Check them and try again.',
+  rejected: 'The username, email or password is incorrect. Check them and try again.',
 }
 
 export default function SignIn() {
@@ -17,7 +17,7 @@ export default function SignIn() {
   const { refresh } = useAuth()
 
   const form = useForm({
-    initial: { email: '', password: '' },
+    initial: { login: '', password: '' },
     validate: validateSignIn,
     messages: MESSAGES,
     submit: async (values) => {
@@ -31,19 +31,19 @@ export default function SignIn() {
   return (
     <section className="wrap auth">
       <h1>Sign in</h1>
-      <p className="auth__lede">Sign in to your Note-IT account.</p>
+      <p className="auth__lede">Sign in with your username or email.</p>
 
       <form className="form" onSubmit={form.onSubmit} noValidate aria-busy={busy}>
         {form.formError && <Notice tone="error">{form.formError}</Notice>}
 
         <TextField
-          label="Email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          value={form.values.email}
-          onChange={(e) => form.set('email', e.target.value)}
-          error={form.errors.email}
+          label="Username or email"
+          name="login"
+          type="text"
+          autoComplete="username"
+          value={form.values.login}
+          onChange={(e) => form.set('login', e.target.value)}
+          error={form.errors.login}
           disabled={busy}
         />
         <PasswordField

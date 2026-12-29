@@ -4,17 +4,17 @@ export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()
 
 export const PASSWORD_MIN_LENGTH = 8
 
-export function validateSignIn({ email, password }) {
+export function validateSignIn({ login, password }) {
   const errors = {}
-  if (!email.trim()) errors.email = 'Enter your email address.'
-  else if (!isEmail(email)) errors.email = 'Enter a valid email address, like name@example.com.'
+  if (!login.trim()) errors.login = 'Enter your username or email.'
   if (!password) errors.password = 'Enter your password.'
   return errors
 }
 
-export function validateSignUp({ name, email, password, confirmPassword }) {
+export function validateSignUp({ username, email, password, confirmPassword }) {
   const errors = {}
-  if (!name.trim()) errors.name = 'Enter your full name.'
+  if (!username.trim()) errors.username = 'Enter a username.'
+  else if (/\s/.test(username.trim())) errors.username = 'A username cannot contain spaces.'
   if (!email.trim()) errors.email = 'Enter your email address.'
   else if (!isEmail(email)) errors.email = 'Enter a valid email address, like name@example.com.'
   if (!password) errors.password = 'Create a password.'
