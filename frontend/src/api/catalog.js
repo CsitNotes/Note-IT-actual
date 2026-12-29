@@ -38,7 +38,7 @@ function buildLocalTables() {
       semesters.push({ id: semesterId, course: ci + 1, number: si + 1 })
       subjects.set(
         semesterId,
-        list.map(([code, name]) => ({ id: ++subjectId, code, name })),
+        list.map(([code, name, description]) => ({ id: ++subjectId, code, name, description })),
       )
     })
   })
