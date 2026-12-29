@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Course, Semester, Subject
+from .models import Course, Resource, Semester, Subject
 
 
 class CourseSerializer(serializers.ModelSerializer):
@@ -19,3 +19,9 @@ class SubjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Subject
         fields = ('id', 'code', 'name', 'description')
+
+
+class ResourceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Resource
+        fields = ('id', 'title', 'type', 'url', 'created_at')

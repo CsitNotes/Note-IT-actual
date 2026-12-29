@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Course, Semester, Subject
+from .models import Course, Resource, Semester, Subject
 
 
 class CatalogEndpointTests(TestCase):
@@ -55,6 +55,63 @@ class CatalogEndpointTests(TestCase):
         self.assertEqual(self.client.get(reverse('semester-list', args=[empty_course.id])).json(), [])
         empty_semester = Semester.objects.create(course=empty_course, number=2)
         self.assertEqual(self.client.get(reverse('subject-list', args=[empty_semester.id])).json(), [])
+
+
+class ResourceEndpointTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        course = Course.objects.create(name='BCSIT')
+        semester = Semester.objects.create(course=course, number=1)
+        cls.subject = Subject.objects.create(semester=semester, code='ENG101', name='English')
+        cls.notes = Resource.objects.create(
+            subject=cls.subject, title='Unit 1 Notes', type='notes', url='https://example.com/notes.pdf',
+        )
+        cls.syllabus = Resource.objects.create(
+            subject=cls.subject, title='Unit 1 Syllabus', type='syllabus', url='https://example.com/syllabus.pdf',
+        )
+
+    def url(self, subject_id=None, query=''):
+        return reverse('resource-list', args=[subject_id if subject_id is not None else self.subject.id]) + query
+
+    def test_list_all_resources_without_login(self):
+        response = self.client.get(self.url())
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(len(data), 2)
+        self.assertEqual(
+            {item['title'] for item in data}, {'Unit 1 Notes', 'Unit 1 Syllabus'},
+        )
+        self.assertEqual(set(data[0]), {'id', 'title', 'type', 'url', 'created_at'})
+        self.assertIsNotNone(data[0]['created_at'])
+
+    def test_filter_by_type(self):
+        response = self.client.get(self.url(query='?type=notes'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [{
+            'id': self.notes.id,
+            'title': 'Unit 1 Notes',
+            'type': 'notes',
+            'url': 'https://example.com/notes.pdf',
+            'created_at': self.notes.created_at.isoformat().replace('+00:00', 'Z'),
+        }])
+
+    def test_bad_type_returns_400(self):
+        response = self.client.get(self.url(query='?type=invalid'))
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('type', response.json())
+
+    def test_missing_subject_returns_404(self):
+        response = self.client.get(self.url(subject_id=9999))
+        self.assertEqual(response.status_code, 404)
+        self.assertIn('detail', response.json())
+
+    def test_empty_resource_list(self):
+        empty_subject = Subject.objects.create(
+            semester=self.subject.semester, code='MTH105', name='Mathematics-I',
+        )
+        response = self.client.get(self.url(subject_id=empty_subject.id))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [])
 
 
 class CorsHeaderTests(TestCase):
