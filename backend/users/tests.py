@@ -51,3 +51,67 @@ class SignupTests(APITestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn('email', response.json())
         self.assertIn('password', response.json())
+
+
+class AuthFlowTests(APITestCase):
+    def setUp(self):
+        response = self.client.post(
+            reverse('signup'),
+            {'username': 'student1', 'email': 'student@example.com', 'password': 'secret12345'},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201)
+        self.token = response.json()['token']
+        self.user = User.objects.get(username='student1')
+
+    def auth(self):
+        return self.client.credentials(HTTP_AUTHORIZATION=f'Token {self.token}')
+
+    def test_login_with_username(self):
+        response = self.client.post(
+            reverse('login'), {'login': 'student1', 'password': 'secret12345'}, format='json',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {
+            'token': self.token,
+            'user': {'id': self.user.id, 'username': 'student1', 'email': 'student@example.com'},
+        })
+
+    def test_login_with_email(self):
+        response = self.client.post(
+            reverse('login'), {'login': 'STUDENT@example.com', 'password': 'secret12345'}, format='json',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['token'], self.token)
+
+    def test_login_with_bad_credentials(self):
+        for login, password in [('student1', 'wrongpass'), ('nobody', 'secret12345')]:
+            response = self.client.post(
+                reverse('login'), {'login': login, 'password': password}, format='json',
+            )
+            self.assertEqual(response.status_code, 400)
+            self.assertIn('detail', response.json())
+
+    def test_me_requires_token(self):
+        self.assertEqual(self.client.get(reverse('me')).status_code, 401)
+        self.client.credentials(HTTP_AUTHORIZATION='Token invalidtoken')
+        self.assertEqual(self.client.get(reverse('me')).status_code, 401)
+
+    def test_me_returns_current_user(self):
+        self.auth()
+        response = self.client.get(reverse('me'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {
+            'id': self.user.id, 'username': 'student1', 'email': 'student@example.com',
+        })
+
+    def test_logout_deletes_token(self):
+        self.auth()
+        response = self.client.post(reverse('logout'))
+        self.assertEqual(response.status_code, 204)
+        self.assertEqual(response.content, b'')
+        self.assertFalse(Token.objects.filter(user=self.user).exists())
+        self.assertEqual(self.client.get(reverse('me')).status_code, 401)
+
+    def test_logout_requires_token(self):
+        self.assertEqual(self.client.post(reverse('logout')).status_code, 401)
