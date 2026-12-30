@@ -1,9 +1,11 @@
-import { getToken } from '../auth/token'
+import { clearToken, getToken } from '../auth/token'
 import { ENDPOINTS } from './endpoints'
 import { ApiError, BackendNotReadyError } from './errors'
 
 // Set VITE_API_BASE_URL in frontend/.env.local (see .env.example). No secrets here.
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
+
+export const UNAUTHORIZED_EVENT = 'noteit:unauthorized'
 
 // ASSUMPTION TO CONFIRM: error bodies follow Django REST Framework defaults,
 // either { detail: "..." } or { field: ["message"] }. Backend installs DRF.
@@ -73,6 +75,14 @@ export async function request(name, { json, form, params = {}, query } = {}) {
   }
 
   if (!response.ok) {
+    if (response.status === 401) {
+      // The token is missing, expired or revoked. Forget it and let the app
+      // send the visitor to the sign-in page.
+      clearToken()
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event(UNAUTHORIZED_EVENT))
+      }
+    }
     const { message, fieldErrors } = readError(data)
     throw new ApiError({ status: response.status, message, fieldErrors })
   }

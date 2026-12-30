@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { getCurrentUser, isCurrentUserAvailable, signOut as signOutRequest } from '../api/auth'
+import { UNAUTHORIZED_EVENT } from '../api/client'
 import { getToken } from './token'
 import { AuthContext } from './authContext'
 
@@ -8,10 +10,27 @@ const ERROR_STATE = { status: 'error', user: null }
 const toState = (user) => ({ status: user ? 'signedIn' : 'signedOut', user })
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate()
+  const location = useLocation()
   const [state, setState] = useState(() => ({
     status: isCurrentUserAvailable() ? (getToken() ? 'loading' : 'signedOut') : 'unavailable',
     user: null,
   }))
+
+  // A 401 from any API call ends the session and sends the visitor to sign in.
+  useEffect(() => {
+    const onUnauthorized = () => {
+      setState(SIGNED_OUT)
+      if (location.pathname !== '/sign-in') {
+        navigate('/sign-in', {
+          replace: true,
+          state: { from: `${location.pathname}${location.search}${location.hash}` },
+        })
+      }
+    }
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
+  }, [navigate, location.pathname, location.search, location.hash])
 
   // On page load, exchange a saved token for the signed-in user.
   useEffect(() => {
