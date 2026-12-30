@@ -142,3 +142,47 @@
   color: var(--danger);
   font-weight: 700;
 }
+
+@media (max-width: 39.99rem) {
+  .resource-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+    border-bottom: 0;
+  }
+
+  .resource-tab {
+    min-height: 3rem;
+    padding: 0.25rem 0.375rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-control);
+    font-size: var(--text-sm);
+    line-height: 1.2;
+  }
+
+  .resource-tab[aria-selected='true'] {
+    border-color: var(--blue);
+    background: var(--ice);
+  }
+
+  .resource-item {
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .resource-item__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .resource-item__go {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .resource-empty,
+  .resource-error {
+    padding: var(--space-2);
+  }
+}

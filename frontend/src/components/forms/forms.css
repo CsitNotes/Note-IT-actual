@@ -142,3 +142,20 @@
     transform: rotate(360deg);
   }
 }
+
+@media (max-width: 39.99rem) {
+  .field input:not([type='file']),
+  .field select,
+  .field textarea {
+    min-height: 3.25rem;
+  }
+
+  .field input::file-selector-button {
+    min-height: 2.75rem;
+  }
+
+  .form .btn--primary {
+    width: 100%;
+    min-height: 3.25rem;
+  }
+}

@@ -48,6 +48,10 @@
   display: none;
   position: absolute;
   inset: 100% 0 auto 0;
+  max-height: calc(100vh - 4.25rem);
+  max-height: calc(100dvh - 4.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--paper);
   border-bottom: var(--border);
   padding: var(--space-1) var(--gutter) var(--space-2);
@@ -125,6 +129,8 @@
   display: flex;
   align-items: center;
   min-height: 2.75rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: var(--text-muted);
   font-weight: 600;
 }

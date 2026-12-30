@@ -6,7 +6,7 @@ export default function Breadcrumb({ items }) {
     <nav aria-label="Breadcrumb" className="crumbs">
       {items.map((item, i) => (
         <span key={item.label}>
-          {i > 0 && <span aria-hidden="true"> / </span>}
+          {i > 0 && <span aria-hidden="true">/</span>}
           {item.to ? (
             <Link to={item.to}>{item.label}</Link>
           ) : (
