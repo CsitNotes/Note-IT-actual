@@ -1,0 +1,178 @@
+/* Forms and form feedback */
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.field__hint {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.field__error {
+  color: var(--danger);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.field input:not([type='file']),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  transition: border-color 150ms var(--ease);
+}
+
+.field input:not([type='file']):hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--ink-soft);
+}
+
+.field textarea {
+  min-height: 8rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input[type='file'] {
+  padding: 0.5rem 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.field input::file-selector-button {
+  min-height: 2.5rem;
+  margin-right: var(--space-2);
+  padding: 0 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.field input::file-selector-button:hover {
+  background: var(--raised);
+}
+
+.field[data-invalid='true'] input:not([type='file']),
+.field[data-invalid='true'] select,
+.field[data-invalid='true'] textarea {
+  border-color: var(--danger);
+}
+
+.field :is(input, select, textarea):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Password with show/hide control inside the field */
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-right: 5rem;
+}
+
+.password__toggle {
+  position: absolute;
+  top: 0.1875rem;
+  right: 0.1875rem;
+  bottom: 0.1875rem;
+  min-width: 4.25rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius-control) - 2px);
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.password__toggle:hover {
+  background: var(--raised);
+}
+
+/* Form-level messages */
+.notice {
+  padding: 0.875rem 1rem;
+  border: 1px solid;
+  border-radius: var(--radius-control);
+}
+
+.notice__title {
+  font-weight: 600;
+}
+
+.notice--error {
+  border-color: rgb(161 38 34 / 0.3);
+  background: #fbf2f0;
+  color: var(--danger);
+}
+
+.notice--success,
+.notice--info {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.btn .btn__spinner {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .field input:not([type='file']),
+  .field select,
+  .field textarea {
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+
+  .field input::file-selector-button {
+    min-height: 2.75rem;
+  }
+
+  .form .btn--primary {
+    width: 100%;
+    min-height: 3rem;
+  }
+}

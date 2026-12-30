@@ -1,0 +1,111 @@
+import { Link } from 'react-router-dom'
+import { getCourses, isLocalData } from '../api/catalog'
+import Breadcrumb from '../components/Breadcrumb'
+import CatalogState from '../components/CatalogState'
+import Icon from '../components/Icon'
+import SubjectFinder from '../components/SubjectFinder'
+import { useAsync } from '../lib/useAsync'
+import './Catalog.css'
+
+// Short description of each course, from the draft site's course details page.
+// Page text, not backend data, so it stays here keyed by course slug.
+const COPY = {
+  bcsit: {
+    field: 'Computer Science & IT',
+    about:
+      'Programming, databases, networks, AI and software engineering, with management and communication subjects alongside.',
+  },
+  bba: {
+    field: 'Business Administration',
+    about:
+      'Finance, marketing, human resources, economics and organisational strategy, with business law and communication.',
+  },
+}
+
+function Loading() {
+  return (
+    <div className="course-cards" role="status" aria-label="Loading courses">
+      {[0, 1].map((i) => (
+        <div key={i} className="course-card course-card--loading">
+          <span className="skeleton" style={{ width: '3.5rem', height: '0.25rem' }} />
+          <span className="skeleton" style={{ width: '45%', height: '3rem' }} />
+          <span className="skeleton" style={{ width: '70%', height: '1.125rem' }} />
+          <span className="skeleton" style={{ width: '100%', height: '6rem' }} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function CourseCard({ course }) {
+  const { slug, short, fullName, path, semesterCount } = course
+  const copy = COPY[slug]
+  const years = semesterCount % 2 === 0 ? semesterCount / 2 : null
+
+  return (
+    <article className={`course-card course-card--${slug}`} aria-labelledby={`course-${slug}`}>
+      <h2 id={`course-${slug}`} className="course-card__name">
+        {short}
+      </h2>
+      {copy?.field && <p className="course-card__field">{copy.field}</p>}
+      <p className="course-card__full">{fullName}</p>
+      {copy && <p className="course-card__about">{copy.about}</p>}
+
+      <dl className="course-card__stats num">
+        {years !== null && (
+          <div className="course-card__stat">
+            <dt>years</dt>
+            <dd>{years}</dd>
+          </div>
+        )}
+        <div className="course-card__stat">
+          <dt>semesters</dt>
+          <dd>{semesterCount}</dd>
+        </div>
+      </dl>
+
+      <Link className="btn course-card__open" to={path}>
+        Open {short}
+        <span className="course-card__arrow">
+          <Icon name="arrow" size={18} />
+        </span>
+      </Link>
+    </article>
+  )
+}
+
+export default function CourseList() {
+  const state = useAsync(getCourses)
+  const courses = state.status === 'ready' ? state.data : []
+
+  return (
+    <>
+      <header className="catalog__head">
+        <div className="wrap catalog__head-grid">
+          <div>
+            <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Courses' }]} />
+            <h1>Courses</h1>
+            <p className="catalog__lede">
+              BCSIT and BBA each run eight semesters. Open one, or search by subject name or code.
+            </p>
+          </div>
+          {isLocalData && <SubjectFinder compact />}
+        </div>
+      </header>
+
+      <section className="wrap catalog__body" aria-label="Courses">
+        <CatalogState state={state} loading={<Loading />} />
+        {state.status === 'ready' && courses.length === 0 && (
+          <p>No courses are listed yet. Check back soon.</p>
+        )}
+        {courses.length > 0 && (
+          <div className="course-cards">
+            {courses.map((c) => (
+              <CourseCard key={c.slug} course={c} />
+            ))}
+          </div>
+        )}
+      </section>
+    </>
+  )
+}
