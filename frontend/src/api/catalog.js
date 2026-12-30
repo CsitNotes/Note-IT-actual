@@ -139,3 +139,11 @@ export async function getSemester(slug, number) {
     subjects,
   }
 }
+
+// -> { course, number, semesterCount, subject: { id, code, name, description? } }
+export async function getSubject(slug, number, subjectId) {
+  const semester = await getSemester(slug, number)
+  const subject = semester.subjects.find((s) => String(s.id) === String(subjectId))
+  if (!subject) throw new NotFoundError(`subject ${subjectId}`)
+  return { ...semester, subject }
+}

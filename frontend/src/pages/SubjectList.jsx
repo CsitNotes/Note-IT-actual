@@ -5,7 +5,7 @@ import Breadcrumb from '../components/Breadcrumb'
 import CatalogState from '../components/CatalogState'
 import Icon from '../components/Icon'
 import NotFound from './NotFound'
-import { semesterPath } from '../lib/paths'
+import { semesterPath, subjectPath } from '../lib/paths'
 import { useAsync } from '../lib/useAsync'
 import './Catalog.css'
 
@@ -78,11 +78,16 @@ export default function SubjectList() {
           <ul className="subject-list">
             {sem.subjects.map((s, i) => (
               <li key={s.id} className="subject-row" style={{ '--i': Math.min(i, 10) }}>
-                <span className="subject-row__code num">{s.code}</span>
-                <span className="subject-row__text">
-                  <span className="subject-row__name">{s.name}</span>
-                  {s.description && <span className="subject-row__desc">{s.description}</span>}
-                </span>
+                <Link className="subject-row__link" to={subjectPath(sem.course.path, sem.number, s.id)}>
+                  <span className="subject-row__code num">{s.code}</span>
+                  <span className="subject-row__text">
+                    <span className="subject-row__name">{s.name}</span>
+                    {s.description && <span className="subject-row__desc">{s.description}</span>}
+                  </span>
+                  <span className="subject-row__go" aria-hidden="true">
+                    <Icon name="arrow" size={18} />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

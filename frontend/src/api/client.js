@@ -29,9 +29,19 @@ function fillPath(path, params) {
  * `name` is a key of ENDPOINTS. Pass `json` or `form` (FormData) as the body.
  * Logged-in calls carry `Authorization: Token <token>` as agreed in the contract.
  */
-export async function request(name, { json, form, params = {} } = {}) {
+export async function request(name, { json, form, params = {}, query } = {}) {
   const endpoint = ENDPOINTS[name]
   if (!endpoint) throw new BackendNotReadyError(name)
+
+  let url = API_BASE_URL + fillPath(endpoint.path, params)
+  if (query) {
+    const search = new URLSearchParams()
+    for (const [key, value] of Object.entries(query)) {
+      if (value !== undefined && value !== null && value !== '') search.set(key, value)
+    }
+    const text = search.toString()
+    if (text) url += (url.includes('?') ? '&' : '?') + text
+  }
 
   const headers = { Accept: 'application/json' }
   const token = getToken()
@@ -47,7 +57,7 @@ export async function request(name, { json, form, params = {} } = {}) {
 
   let response
   try {
-    response = await fetch(API_BASE_URL + fillPath(endpoint.path, params), init)
+    response = await fetch(url, init)
   } catch {
     throw new ApiError({
       status: 0,

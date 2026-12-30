@@ -452,16 +452,52 @@
 }
 
 .subject-row {
-  display: grid;
-  grid-template-columns: 6rem 1fr;
-  gap: var(--space-2);
-  padding-block: 1rem;
   border-bottom: var(--border);
   animation: card-in 0.4s ease both;
   animation-delay: calc(var(--i, 0) * 35ms);
 }
 
+.subject-row__link {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 3.5rem;
+  padding-block: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.subject-row__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--navy);
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.subject-row__link:hover .subject-row__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.subject-row__link:hover .subject-row__go,
+.subject-row__link:focus-visible .subject-row__go {
+  background: var(--accent);
+  transform: translateX(3px);
+}
+
 .subject-row--loading {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: var(--space-2);
+  padding-block: 1rem;
   animation: none;
 }
 
@@ -502,7 +538,12 @@
 }
 
 @media (min-width: 56rem) {
-  .subject-row {
+  .subject-row__link,
+  .subject-row--loading {
+    grid-template-columns: 8rem 1fr auto;
+  }
+
+  .subject-row--loading {
     grid-template-columns: 8rem 1fr;
   }
 }
@@ -521,8 +562,14 @@
     font-size: 1.25rem;
   }
 
-  .subject-row {
-    grid-template-columns: 5rem 1fr;
+  .subject-row__link {
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: var(--space-1);
+  }
+
+  .subject-row--loading {
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--space-1);
   }
 
   .sem-step .btn {
@@ -537,4 +584,26 @@
 
 .catalog__title + p {
   margin-top: var(--space-2);
+}
+
+/* Subject page */
+.subject-page__title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.subject-page__desc {
+  max-width: 58ch;
+  margin-top: var(--space-2);
+  color: var(--navy);
+}
+
+.subject-page__loading {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.subject-page__hint {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
 }
