@@ -22,17 +22,20 @@ function ScrollManager() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  const isAuthPage = pathname === '/sign-in' || pathname === '/sign-up'
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <ScrollManager />
-      <Header />
+      {!isAuthPage && <Header />}
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      <Footer />
+      {!isAuthPage && <Footer />}
     </>
   )
 }

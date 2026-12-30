@@ -1,10 +1,10 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { signIn } from '../api/auth'
 import { useAuth } from '../auth/useAuth'
+import AuthSplit from '../components/AuthSplit'
 import { Notice, PasswordField, TextField } from '../components/forms/Fields'
 import { useForm } from '../components/forms/useForm'
 import { validateSignIn } from '../lib/validation'
-import './AuthPage.css'
 
 const MESSAGES = {
   notReady: 'Sign in is not connected yet. Nothing was sent.',
@@ -31,59 +31,43 @@ export default function SignIn() {
   const busy = form.status === 'submitting'
 
   return (
-    <section className="wrap auth">
-      <div className="auth__form">
-        <h1>Sign in</h1>
-        <p className="auth__lede">Use the username or email you signed up with.</p>
+    <AuthSplit>
+      <form className="form auth-map__form" onSubmit={form.onSubmit} noValidate aria-busy={busy}>
+        <h1 className="auth-map__title">
+          <span>Sign in</span>
+        </h1>
 
-        <form className="form" onSubmit={form.onSubmit} noValidate aria-busy={busy}>
-          {form.formError && <Notice tone="error">{form.formError}</Notice>}
+        {form.formError && <Notice tone="error">{form.formError}</Notice>}
 
-          <TextField
-            label="Username or email"
-            name="login"
-            type="text"
-            autoComplete="username"
-            value={form.values.login}
-            onChange={(e) => form.set('login', e.target.value)}
-            error={form.errors.login}
-            disabled={busy}
-          />
-          <PasswordField
-            label="Password"
-            name="password"
-            autoComplete="current-password"
-            value={form.values.password}
-            onChange={(e) => form.set('password', e.target.value)}
-            error={form.errors.password}
-            disabled={busy}
-          />
+        <TextField
+          label="Username or email"
+          name="login"
+          type="text"
+          autoComplete="username"
+          value={form.values.login}
+          onChange={(e) => form.set('login', e.target.value)}
+          error={form.errors.login}
+          disabled={busy}
+        />
+        <PasswordField
+          label="Password"
+          name="password"
+          autoComplete="current-password"
+          value={form.values.password}
+          onChange={(e) => form.set('password', e.target.value)}
+          error={form.errors.password}
+          disabled={busy}
+        />
 
-          <button type="submit" className="btn btn--primary" disabled={busy}>
-            {busy && <span className="btn__spinner" aria-hidden="true" />}
-            {busy ? 'Signing in…' : 'Sign in'}
-          </button>
-        </form>
+        <button type="submit" className="btn btn--primary" disabled={busy}>
+          {busy && <span className="btn__spinner" aria-hidden="true" />}
+          {busy ? 'Signing in…' : 'Sign in'}
+        </button>
 
-        <p className="auth__switch">
+        <p className="auth-map__switch">
           New to Note-IT? <Link to="/sign-up">Create an account</Link>
         </p>
-      </div>
-
-      <aside className="auth__aside" aria-label="About Note-IT">
-        <p className="auth__aside-title">Note-IT</p>
-        <p className="auth__aside-text">
-          Every subject page holds notes, syllabus and past questions for BCSIT and BBA.
-        </p>
-        <ul className="auth__aside-links">
-          <li>
-            <Link to="/courses/bcsit">BCSIT subjects</Link>
-          </li>
-          <li>
-            <Link to="/courses/bba">BBA subjects</Link>
-          </li>
-        </ul>
-      </aside>
-    </section>
+      </form>
+    </AuthSplit>
   )
 }
