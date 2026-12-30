@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
 
@@ -112,6 +113,22 @@ class ResourceEndpointTests(TestCase):
         response = self.client.get(self.url(subject_id=empty_subject.id))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), [])
+
+    def test_resource_url_is_validated(self):
+        resource = Resource(
+            subject=self.subject, title='Broken', type='notes', url='not a url',
+        )
+        with self.assertRaises(ValidationError):
+            resource.full_clean()
+
+    def test_long_resource_url_is_returned_intact(self):
+        long_url = 'https://drive.google.com/file/d/' + 'a' * 450
+        resource = Resource(subject=self.subject, title='Long Link', type='question', url=long_url)
+        resource.full_clean()
+        resource.save()
+        response = self.client.get(self.url(query='?type=question'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()[0]['url'], long_url)
 
 
 class CorsHeaderTests(TestCase):

@@ -45,7 +45,7 @@ class Resource(models.Model):
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='resources')
     title = models.CharField(max_length=200)
     type = models.CharField(max_length=10, choices=Type.choices)
-    url = models.URLField()
+    url = models.URLField(max_length=500)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
