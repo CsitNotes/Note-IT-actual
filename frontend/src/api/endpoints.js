@@ -13,4 +13,5 @@ export const ENDPOINTS = {
   courseSemesters: { path: '/api/courses/{course_id}/semesters/', method: 'GET' },
   semesterSubjects: { path: '/api/semesters/{semester_id}/subjects/', method: 'GET' },
   subjectResources: { path: '/api/subjects/{subject_id}/resources/', method: 'GET' },
+  feedback: { path: '/api/feedback/', method: 'POST' },
 }

@@ -41,3 +41,15 @@ export function validateNote({ course, semester, subjectCode, resourceType, titl
   }
   return errors
 }
+
+export function validateFeedback({ message, rating }) {
+  const errors = {}
+  if (!message.trim()) errors.message = 'Write your feedback before sending.'
+  if (rating !== '' && rating !== undefined && rating !== null) {
+    const value = Number(rating)
+    if (!Number.isInteger(value) || value < 1 || value > 5) {
+      errors.rating = 'Choose a rating from 1 to 5, or leave it blank.'
+    }
+  }
+  return errors
+}

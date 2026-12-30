@@ -26,7 +26,8 @@
 }
 
 .field input:not([type='file']),
-.field select {
+.field select,
+.field textarea {
   width: 100%;
   min-height: 3rem;
   padding: 0.5rem 0.875rem;
@@ -35,6 +36,12 @@
   background: var(--white);
   color: var(--navy);
   font: inherit;
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 .field input[type='file'] {
@@ -57,11 +64,12 @@
 }
 
 .field[data-invalid='true'] input:not([type='file']),
-.field[data-invalid='true'] select {
+.field[data-invalid='true'] select,
+.field[data-invalid='true'] textarea {
   border-color: var(--danger);
 }
 
-.field :is(input, select):disabled {
+.field :is(input, select, textarea):disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }

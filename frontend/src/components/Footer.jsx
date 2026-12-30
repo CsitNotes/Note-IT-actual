@@ -34,6 +34,9 @@ export default function Footer() {
             <li>
               <Link to="/#how-it-works">How it works</Link>
             </li>
+            <li>
+              <Link to="/feedback">Feedback</Link>
+            </li>
           </ul>
         </nav>
       </div>

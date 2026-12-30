@@ -72,6 +72,16 @@ export function PasswordField({ label, name, error, hint, ...props }) {
   )
 }
 
+
+export function TextareaField({ label, name, error, hint, ...props }) {
+  const ids = useFieldIds(hint, error)
+  return (
+    <Field {...ids} label={label} hint={hint} error={error}>
+      <textarea name={name} {...ids.controlProps} {...props} />
+    </Field>
+  )
+}
+
 export function SelectField({ label, name, error, hint, options, placeholder, ...props }) {
   const ids = useFieldIds(hint, error)
   return (
