@@ -1,31 +1,39 @@
 /* Note-IT design tokens and base styles */
 :root {
-  /* Brand */
-  --navy: #0c3854; /* Twilight Blue */
-  --blue: #186a9e; /* Mediterranean Blue */
-  --sky: #38bdf8; /* Deep Sky Blue */
-  --ice: #e0f2fe; /* light tint of Deep Sky Blue */
-  --paper: #f5fbfe;
-  --white: #ffffff;
-  --yellow: #fde047; /* Kihada Yellow: accent and buttons */
+  /* Brand: navy ink, Mediterranean blue and a small amount of Kihada yellow */
+  --navy: #102f44;
+  --blue: #186a9e;
+  --blue-dark: #0f547e;
+  --yellow: #fde047;
+  --sky: #3d8fbe;
+  --ice: #edf1f2;
+
+  /* Paper and ink */
+  --paper: #f7f5ef;
+  --surface: #fffdf9;
+  --raised: #efede6;
+  --white: #fffdf9;
+  --ink: #162b38;
+  --ink-soft: #40525d;
+  --ink-muted: #5f6d75;
+  --line: rgb(22 43 56 / 0.14);
+  --line-strong: rgb(22 43 56 / 0.26);
 
   /* Roles */
-  --text: #0c3854;
-  --text-muted: #3f5f78; /* 6.2:1 on paper */
-  --line: #bcd8e8;
-  --action: var(--blue); /* outline buttons, links, selected states */
-  --accent: var(--yellow); /* primary buttons */
-  --accent-hover: #facc15;
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --action: var(--blue);
   --focus: var(--blue);
-  --danger: #a12622; /* error state only; 7.4:1 on paper and white */
+  --danger: #a12622;
 
   /* Type */
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
+  --font: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
 
-  /* Space */
+  /* Space: 4px grid */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -35,18 +43,20 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --page: 72rem;
 
-  /* Radii: nested radius = outer radius - padding, never below 0 */
-  --radius-outer: 12px;
-  --radius-control: 6px;
+  /* Radii: inner = outer - padding, never below 4px */
+  --radius-outer: 16px;
+  --radius-control: 8px;
 
-  /* Borders and shadow */
+  /* Borders and depth */
   --border: 1px solid var(--line);
-  --shadow-lift: 0 6px 18px rgb(12 56 84 / 0.18);
+  --shadow-lift: 0 1px 2px rgb(22 43 56 / 0.04), 0 14px 36px rgb(22 43 56 / 0.07);
+  --shadow-float: 0 18px 44px rgb(22 43 56 / 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   font-family: var(--font);
   font-size: 100%;
-  line-height: 1.6;
-  color: var(--text);
+  line-height: 1.55;
+  color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -64,8 +74,11 @@
 
 body {
   margin: 0;
-  font-size: var(--text-base);
   min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-base);
 }
 
 h1,
@@ -80,10 +93,26 @@ ol {
 h1,
 h2,
 h3 {
-  text-wrap: balance;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  line-height: 1.1;
-  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
 }
 
 p {
@@ -97,7 +126,8 @@ ol {
 }
 
 a {
-  color: inherit;
+  color: var(--blue);
+  text-underline-offset: 0.2em;
 }
 
 img {
@@ -107,9 +137,9 @@ img {
 
 /* Focus: always visible for keyboard users */
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .on-dark :focus-visible {
@@ -122,11 +152,11 @@ img {
   top: -4rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--navy);
-  color: var(--white);
   border-radius: var(--radius-control);
+  background: var(--navy);
+  color: var(--surface);
+  font-weight: 500;
   text-decoration: none;
-  font-weight: 600;
 }
 
 .skip-link:focus {
@@ -140,52 +170,57 @@ img {
   padding-inline: var(--gutter);
 }
 
-/* Buttons (shared by hero, course pages, error states) */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0.75rem 1.5rem;
-  border: 2px solid var(--action);
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--action);
+  color: var(--ink);
   font: inherit;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease),
+    color 150ms var(--ease),
+    transform 120ms var(--ease);
 }
 
 .btn:hover {
-  background: var(--ice);
+  border-color: var(--ink-soft);
+  background: var(--raised);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .btn[disabled],
 .btn[aria-disabled='true'] {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
   pointer-events: none;
 }
 
 .btn--primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--navy); /* 9.3:1 on yellow */
-  font-weight: 700;
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--surface);
 }
 
 .btn--primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  border-color: #0a2537;
+  background: #0a2537;
+  color: var(--surface);
 }
 
 .num {
@@ -204,18 +239,11 @@ img {
   border: 0;
 }
 
-/* Loading placeholder: shape of the content it replaces */
+/* Loading placeholder: static so loading never pulses or shimmers */
 .skeleton {
   display: inline-block;
-  border-radius: var(--radius-control);
-  background: var(--ice);
-  animation: pulse 1.2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% {
-    opacity: 0.5;
-  }
+  border-radius: 6px;
+  background: var(--raised);
 }
 
 @media (prefers-reduced-motion: reduce) {

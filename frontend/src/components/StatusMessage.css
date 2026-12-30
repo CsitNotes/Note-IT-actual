@@ -1,22 +1,22 @@
 .status {
-  padding-block: var(--space-6);
   max-width: 40rem;
   margin-inline: 0;
+  padding-block: var(--space-6);
 }
 
 .status h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
 }
 
 .status p {
   margin-top: var(--space-2);
-  color: var(--text-muted);
+  color: var(--ink-soft);
 }
 
 .status__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 0.75rem;
   margin-top: var(--space-3);
 }
 
@@ -27,6 +27,6 @@
 
   .status__actions .btn {
     flex: 1 1 100%;
-    min-height: 3.25rem;
+    min-height: 3rem;
   }
 }

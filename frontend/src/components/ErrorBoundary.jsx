@@ -24,13 +24,12 @@ export default class ErrorBoundary extends Component {
               Reload page
             </button>
             <a className="btn" href="/">
-              Go to home
+              Home
             </a>
           </>
         }
       >
-        Something went wrong on our side. Reload the page, or go back to the
-        home page and try again.
+        Reload the page, or go back to the home page and try again.
       </StatusMessage>
     )
   }

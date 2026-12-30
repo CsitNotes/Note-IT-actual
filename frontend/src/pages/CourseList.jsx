@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { getCourses, isLocalData } from '../api/catalog'
 import Breadcrumb from '../components/Breadcrumb'
 import CatalogState from '../components/CatalogState'
-import CountUp from '../components/CountUp'
 import Icon from '../components/Icon'
 import SubjectFinder from '../components/SubjectFinder'
 import { useAsync } from '../lib/useAsync'
@@ -41,7 +40,6 @@ function CourseCard({ course, index }) {
   const { slug, short, fullName, path, semesterCount } = course
   const copy = COPY[slug]
   const years = semesterCount % 2 === 0 ? semesterCount / 2 : null
-  const countDelay = 300 + index * 90
 
   return (
     <article
@@ -61,14 +59,14 @@ function CourseCard({ course, index }) {
           <div className="course-card__stat">
             <dt>years</dt>
             <dd>
-              <CountUp value={years} delay={countDelay} />
+              {years}
             </dd>
           </div>
         )}
         <div className="course-card__stat">
           <dt>semesters</dt>
           <dd>
-            <CountUp value={semesterCount} delay={countDelay} />
+            {semesterCount}
           </dd>
         </div>
       </dl>
@@ -94,7 +92,7 @@ export default function CourseList() {
           <div>
             <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Courses' }]} />
             <h1>Courses</h1>
-            <p className="catalog__lede">Search for a subject, or open a course to see its semesters.</p>
+            <p className="catalog__lede">Open a programme to see its eight semesters, or search by subject name or code.</p>
           </div>
           {isLocalData && <SubjectFinder compact />}
         </div>

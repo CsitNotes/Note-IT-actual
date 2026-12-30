@@ -24,7 +24,7 @@ export default function CatalogState({ state, loading, title = 'Could not load t
             Try again
           </button>
           <Link className="btn" to="/">
-            Go to home
+            Home
           </Link>
         </>
       }

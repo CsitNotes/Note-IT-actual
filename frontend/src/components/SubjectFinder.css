@@ -1,18 +1,33 @@
-/* Outer radius 12px, 8px padding: inner rows use 12 - 8 = 4px */
+/* Index card: outer 16px, 8px padding, inner 8px */
 .finder {
-  --pad: 0.5rem;
-  --inner: max(0px, calc(var(--radius-outer) - var(--pad)));
-  padding: var(--pad);
-  background: var(--white);
+  position: relative;
+  padding: 0.5rem;
   border: var(--border);
   border-radius: var(--radius-outer);
+  background: var(--surface);
   box-shadow: var(--shadow-lift);
 }
 
-.finder__title {
-  padding: 1rem 1rem 0.75rem;
-  font-size: var(--text-lg);
+.finder__tab {
+  position: absolute;
+  top: -0.75rem;
+  left: 1.25rem;
+  padding: 0.2rem 0.6rem 0.25rem;
+  border: 1px solid rgb(22 43 56 / 0.12);
+  border-radius: 4px 4px 0 0;
+  background: var(--yellow);
   color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.finder__title {
+  padding: 1.25rem 1rem 0.75rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
 .finder__search {
@@ -22,13 +37,23 @@
 
 .finder__search input {
   width: 100%;
-  min-height: 3rem;
-  padding: 0.5rem 3rem 0.5rem 2.75rem;
-  border: 2px solid var(--text-muted);
+  min-height: 2.75rem;
+  padding: 0.5rem 2.75rem 0.5rem 2.5rem;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
-  background: var(--white);
-  color: var(--navy);
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
+  font-size: 0.9375rem;
+  transition: border-color 150ms var(--ease);
+}
+
+.finder__search input:hover {
+  border-color: var(--ink-soft);
+}
+
+.finder__search input::placeholder {
+  color: var(--ink-muted);
 }
 
 .finder__search input::-webkit-search-cancel-button {
@@ -37,18 +62,18 @@
 
 .finder__icon {
   position: absolute;
-  left: 0.875rem;
+  left: 0.75rem;
   top: 50%;
   display: flex;
   transform: translateY(-50%);
-  color: var(--text-muted);
+  color: var(--ink-muted);
   pointer-events: none;
 }
 
 .finder__clear {
   position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
+  top: 0.125rem;
+  right: 0.125rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,76 +82,86 @@
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--navy);
+  color: var(--ink-soft);
   cursor: pointer;
 }
 
 .finder__clear:hover {
-  background: var(--ice);
+  background: var(--raised);
 }
 
 .finder__status {
   padding: 0.75rem 1rem 0.5rem;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
 }
 
 .finder__list {
-  display: grid;
-  gap: var(--pad);
+  border-top: var(--border);
+}
+
+.finder__list li {
+  border-bottom: var(--border);
+}
+
+.finder__list li:last-child {
+  border-bottom: 0;
 }
 
 .finder__list a {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: 4.75rem 1fr;
   gap: 0.125rem 0.75rem;
   min-height: 3rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--inner);
-  background: var(--paper);
-  color: var(--navy);
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-control);
+  color: var(--ink);
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  transition: background-color 140ms var(--ease);
 }
 
 .finder__list a:hover {
-  background: var(--ice);
+  background: var(--raised);
 }
 
 .finder__code {
   color: var(--blue);
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .finder__name {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .finder__where {
   grid-column: 2;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
 }
 
 .finder__empty {
   display: grid;
   gap: var(--space-2);
   justify-items: start;
-  padding: 1rem;
-  color: var(--text-muted);
+  padding: var(--space-2);
+  border-top: var(--border);
+  color: var(--ink-soft);
 }
 
 .finder__more {
-  padding: 0.75rem 1rem 0.5rem;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
+  padding: 0.75rem 0.75rem 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
 }
 
 @media (min-width: 40rem) {
   .finder__list a {
-    grid-template-columns: 5.5rem 1fr auto;
+    grid-template-columns: 4.75rem 1fr auto;
     align-items: baseline;
   }
 

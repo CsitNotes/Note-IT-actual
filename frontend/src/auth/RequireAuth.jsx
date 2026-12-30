@@ -27,7 +27,7 @@ export default function RequireAuth({ children }) {
               Try again
             </button>
             <Link className="btn" to="/">
-              Go to home
+              Home
             </Link>
           </>
         }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import CourseRow from '../components/CourseRow'
+import Icon from '../components/Icon'
 import SubjectFinder from '../components/SubjectFinder'
 import { COURSES, COURSE_LIST } from '../data/courses'
 import { countSubjects } from '../lib/subjects'
@@ -7,37 +8,33 @@ import './Home.css'
 
 const STEPS = [
   {
-    title: 'Pick your course',
-    body: 'Choose BCSIT or BBA. Each course has its own page.',
+    title: 'Pick a programme',
+    body: 'BCSIT and BBA have separate subject lists.',
   },
   {
-    title: 'Select your semester',
-    body: 'Subjects are grouped by semester, from semester 1 to semester 8.',
+    title: 'Open a semester',
+    body: 'Each programme runs from semester 1 to semester 8.',
   },
   {
-    title: 'Find your subjects',
-    body: 'Each semester lists its subjects with their course codes.',
+    title: 'Open the subject',
+    body: 'Subject pages hold notes, syllabus and past questions.',
   },
 ]
 
 const RESOURCES = [
   {
     title: 'Notes',
-    body: 'Study notes for each subject, organised by semester.',
-  },
-  {
-    title: 'Past questions',
-    body: 'Previous exam questions to practise with before your own exams.',
+    body: 'Study notes for the subject.',
   },
   {
     title: 'Syllabus',
-    body: 'The syllabus for each subject in BCSIT and BBA.',
+    body: 'The subject outline, kept alongside its notes and past questions.',
+  },
+  {
+    title: 'Past questions',
+    body: 'Previous exam questions to practise before your own exams.',
   },
 ]
-
-function Arrow() {
-  return <span aria-hidden="true">&nbsp;→</span>
-}
 
 export default function Home() {
   return (
@@ -46,19 +43,20 @@ export default function Home() {
         <div className="wrap hero__grid">
           <div className="hero__copy">
             <h1 id="hero-title">
-              Your degree, <span className="hero__mark">better organised.</span>
+              BCSIT and BBA study material, <span className="hero__mark">by semester.</span>
             </h1>
             <p className="hero__lede">
-              Study materials, past questions and course resources in one place.
+              Notes, syllabus and past questions for Pokhara University courses, with each subject
+              on its own page.
             </p>
             <div className="hero__actions">
               <Link className="btn btn--primary" to={COURSES.bcsit.path}>
-                Explore BCSIT
-                <Arrow />
+                Open BCSIT
+                <Icon name="arrow" size={16} />
               </Link>
               <Link className="btn" to={COURSES.bba.path}>
-                Explore BBA
-                <Arrow />
+                Open BBA
+                <Icon name="arrow" size={16} />
               </Link>
             </div>
           </div>
@@ -74,10 +72,10 @@ export default function Home() {
       >
         <div className="wrap">
           <h2 id="courses-title" className="section__title">
-            Choose your course
+            BCSIT and BBA
           </h2>
           <p className="section__sub">
-            Each course runs eight semesters. Pick one to see its subjects.
+            Both programmes run for eight semesters. Open one to see its subject list.
           </p>
           <ul className="course-list">
             {COURSE_LIST.map((c) => (
@@ -107,7 +105,7 @@ export default function Home() {
       >
         <div className="wrap split">
           <h2 id="how-title" className="section__title">
-            How it works
+            How to find a subject
           </h2>
           <ol className="steps">
             {STEPS.map((s, i) => (
@@ -132,7 +130,7 @@ export default function Home() {
       >
         <div className="wrap split">
           <h2 id="resources-title" className="section__title">
-            What you’ll find here
+            What each subject page holds
           </h2>
           <ul className="resources">
             {RESOURCES.map((r) => (

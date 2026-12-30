@@ -8,10 +8,10 @@ export default function Footer() {
       <div className="wrap site-footer__grid">
         <div className="site-footer__brand">
           <Link to="/" className="brand brand--light" aria-label="Note-IT home">
-            <img src="/logo.svg" alt="" width="40" height="40" />
+            <img src="/logo.svg" alt="" width="32" height="32" />
             <span>Note-IT</span>
           </Link>
-          <p>Study materials for Pokhara University students.</p>
+          <p>Study material for Pokhara University BCSIT and BBA students.</p>
         </div>
 
         <nav aria-labelledby="footer-courses">

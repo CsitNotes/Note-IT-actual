@@ -23,10 +23,10 @@ function Gate({ children }) {
     return (
       <div className="auth__locked">
         <Notice tone="info" title="Admin tools are not available yet">
-          Adding notes needs the accounts service, which is not connected to this site yet.
+          Adding notes needs the accounts service, which is not connected yet.
         </Notice>
         <Link className="btn" to="/">
-          Go to home
+          Home
         </Link>
       </div>
     )
@@ -65,7 +65,7 @@ function Gate({ children }) {
           Only admins can add notes.
         </Notice>
         <Link className="btn" to="/">
-          Go to home
+          Home
         </Link>
       </div>
     )
@@ -78,7 +78,7 @@ export default function AdminNotes() {
   return (
     <section className="wrap auth auth--wide">
       <h1>Add a note</h1>
-      <p className="auth__lede">Upload a study resource for a subject.</p>
+      <p className="auth__lede">Upload a PDF study resource for a subject.</p>
       <Gate>
         <NoteForm />
       </Gate>

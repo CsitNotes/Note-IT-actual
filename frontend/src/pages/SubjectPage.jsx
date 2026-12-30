@@ -68,7 +68,7 @@ export default function SubjectPage() {
         )}
         {isLocalData && state.status === 'ready' && (
           <p className="subject-page__hint">
-            Resource lists come from the live API. Course pages are currently using local course data.
+            Resources load from the live API. Course details currently use the local catalogue.
           </p>
         )}
       </section>

@@ -32,11 +32,9 @@ export default function Feedback() {
   if (form.status === 'success') {
     return (
       <section className="wrap auth auth--wide">
-        <h1>Thank you for your feedback</h1>
+        <h1>Feedback sent</h1>
+        <p className="auth__lede">Your message was sent to the Note-IT team.</p>
         <div className="auth__done">
-          <Notice tone="success" title="Feedback sent">
-            Your message was sent to the Note-IT team.
-          </Notice>
           <button type="button" className="btn btn--primary" onClick={form.reset}>
             Send another
           </button>
@@ -48,9 +46,7 @@ export default function Feedback() {
   return (
     <section className="wrap auth auth--wide">
       <h1>Send feedback</h1>
-      <p className="auth__lede">
-        Signed in as {user?.username}. Tell us what works, what is missing, or what to fix.
-      </p>
+      <p className="auth__lede">Signed in as {user?.username}. Tell us what to fix or add.</p>
 
       <form className="form" onSubmit={form.onSubmit} noValidate aria-busy={busy}>
         {form.formError && <Notice tone="error">{form.formError}</Notice>}

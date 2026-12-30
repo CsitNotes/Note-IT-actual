@@ -8,10 +8,10 @@ export default function NotFound() {
       actions={
         <>
           <Link className="btn btn--primary" to="/">
-            Go to home
+            Home
           </Link>
           <Link className="btn" to="/#courses">
-            Choose your course
+            Browse courses
           </Link>
         </>
       }

@@ -1,47 +1,119 @@
-/* Sign in, sign up and admin pages: one narrow, left-aligned column */
+/* Sign in, sign up and feedback pages */
 .auth {
-  padding-block: var(--space-5) var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(4rem, 8vw, 6rem);
 }
 
-.auth > * {
-  max-width: 30rem;
+.auth__form {
+  width: 100%;
+  max-width: 28rem;
 }
 
 .auth h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  color: var(--navy);
+  color: var(--ink);
+  font-size: clamp(2.25rem, 4.5vw, 3rem);
 }
 
 .auth__lede {
-  margin-block: var(--space-1) var(--space-4);
-  color: var(--text-muted);
+  max-width: 44ch;
+  margin-block: 0.75rem var(--space-4);
+  color: var(--ink-soft);
+  line-height: 1.5;
 }
 
 .auth__switch {
   margin-top: var(--space-3);
-  color: var(--text-muted);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 
 .auth__switch a {
   color: var(--blue);
-  font-weight: 600;
+  font-weight: 500;
   text-underline-offset: 0.2em;
 }
 
-.auth__done {
-  display: grid;
-  gap: var(--space-3);
+.auth__aside {
+  width: 100%;
+  max-width: 22rem;
+  padding-top: var(--space-3);
+  border-top: var(--border);
+}
+
+.auth__aside-title {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.auth__aside-text {
+  margin-top: 0.75rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.auth__aside-links {
   margin-top: var(--space-3);
-  justify-items: start;
+  border-top: var(--border);
 }
 
-.auth--wide > * {
-  max-width: 40rem;
+.auth__aside-links li {
+  border-bottom: var(--border);
 }
 
+.auth__aside-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--blue);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.auth__aside-links a:hover {
+  text-decoration: underline;
+}
+
+.auth__done,
 .auth__locked {
   display: grid;
   gap: var(--space-3);
   margin-top: var(--space-3);
   justify-items: start;
+}
+
+.auth--wide {
+  display: block;
+  max-width: calc(44rem + var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+.auth--wide .auth__done {
+  margin-top: 0;
+}
+
+@media (min-width: 56rem) {
+  .auth {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .auth__aside {
+    max-width: 22rem;
+    margin-top: 0.25rem;
+    padding-top: 0;
+    padding-left: var(--space-4);
+    border-top: 0;
+    border-left: var(--border);
+  }
+
+  .auth.auth--wide {
+    display: block;
+  }
 }

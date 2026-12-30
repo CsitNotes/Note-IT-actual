@@ -36,6 +36,9 @@ export default function SubjectFinder({ compact = false }) {
 
   return (
     <section className={compact ? 'finder finder--compact' : 'finder'} aria-labelledby={`${inputId}-title`}>
+      <span className="finder__tab" aria-hidden="true">
+        Index
+      </span>
       <h2 id={`${inputId}-title`} className={compact ? 'visually-hidden' : 'finder__title'}>
         Find a subject
       </h2>
@@ -51,7 +54,7 @@ export default function SubjectFinder({ compact = false }) {
           id={inputId}
           type="search"
           autoComplete="off"
-          placeholder="Search subjects or codes"
+          placeholder="Subject name or code"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-describedby={statusId}

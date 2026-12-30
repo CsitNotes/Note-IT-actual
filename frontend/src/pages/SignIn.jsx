@@ -7,9 +7,8 @@ import { validateSignIn } from '../lib/validation'
 import './AuthPage.css'
 
 const MESSAGES = {
-  notReady:
-    'Sign in is not available yet. The accounts service is not connected to this site, so nothing was sent.',
-  rejected: 'The username, email or password is incorrect. Check them and try again.',
+  notReady: 'Sign in is not connected yet. Nothing was sent.',
+  rejected: 'The username, email or password is incorrect.',
 }
 
 export default function SignIn() {
@@ -33,41 +32,58 @@ export default function SignIn() {
 
   return (
     <section className="wrap auth">
-      <h1>Sign in</h1>
-      <p className="auth__lede">Sign in with your username or email.</p>
+      <div className="auth__form">
+        <h1>Sign in</h1>
+        <p className="auth__lede">Use the username or email you signed up with.</p>
 
-      <form className="form" onSubmit={form.onSubmit} noValidate aria-busy={busy}>
-        {form.formError && <Notice tone="error">{form.formError}</Notice>}
+        <form className="form" onSubmit={form.onSubmit} noValidate aria-busy={busy}>
+          {form.formError && <Notice tone="error">{form.formError}</Notice>}
 
-        <TextField
-          label="Username or email"
-          name="login"
-          type="text"
-          autoComplete="username"
-          value={form.values.login}
-          onChange={(e) => form.set('login', e.target.value)}
-          error={form.errors.login}
-          disabled={busy}
-        />
-        <PasswordField
-          label="Password"
-          name="password"
-          autoComplete="current-password"
-          value={form.values.password}
-          onChange={(e) => form.set('password', e.target.value)}
-          error={form.errors.password}
-          disabled={busy}
-        />
+          <TextField
+            label="Username or email"
+            name="login"
+            type="text"
+            autoComplete="username"
+            value={form.values.login}
+            onChange={(e) => form.set('login', e.target.value)}
+            error={form.errors.login}
+            disabled={busy}
+          />
+          <PasswordField
+            label="Password"
+            name="password"
+            autoComplete="current-password"
+            value={form.values.password}
+            onChange={(e) => form.set('password', e.target.value)}
+            error={form.errors.password}
+            disabled={busy}
+          />
 
-        <button type="submit" className="btn btn--primary" disabled={busy}>
-          {busy && <span className="btn__spinner" aria-hidden="true" />}
-          {busy ? 'Signing in…' : 'Sign in'}
-        </button>
-      </form>
+          <button type="submit" className="btn btn--primary" disabled={busy}>
+            {busy && <span className="btn__spinner" aria-hidden="true" />}
+            {busy ? 'Signing in…' : 'Sign in'}
+          </button>
+        </form>
 
-      <p className="auth__switch">
-        New to Note-IT? <Link to="/sign-up">Create an account</Link>
-      </p>
+        <p className="auth__switch">
+          New to Note-IT? <Link to="/sign-up">Create an account</Link>
+        </p>
+      </div>
+
+      <aside className="auth__aside" aria-label="About Note-IT">
+        <p className="auth__aside-title">Note-IT</p>
+        <p className="auth__aside-text">
+          Every subject page holds notes, syllabus and past questions for BCSIT and BBA.
+        </p>
+        <ul className="auth__aside-links">
+          <li>
+            <Link to="/courses/bcsit">BCSIT subjects</Link>
+          </li>
+          <li>
+            <Link to="/courses/bba">BBA subjects</Link>
+          </li>
+        </ul>
+      </aside>
     </section>
   )
 }

@@ -37,7 +37,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap site-header__bar">
         <Link to="/" className="brand" aria-label="Note-IT home">
-          <img src="/logo.svg" alt="" width="40" height="40" />
+          <img src="/logo.svg" alt="" width="32" height="32" />
           <span>Note-IT</span>
         </Link>
 

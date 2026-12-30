@@ -1,7 +1,8 @@
 .site-footer {
-  background: var(--navy);
-  color: var(--ice);
   padding-block: var(--space-5) var(--space-3);
+  border-top: var(--border);
+  background: var(--raised);
+  color: var(--ink-soft);
 }
 
 .site-footer__grid {
@@ -10,49 +11,48 @@
 }
 
 .site-footer .brand--light {
-  color: var(--white);
-}
-
-/* The logo's dark blues need a light backing on navy */
-.site-footer .brand--light img {
-  padding: 5px;
-  background: var(--paper);
-  border-radius: 8px;
+  color: var(--ink);
 }
 
 .site-footer__brand p {
+  max-width: 30ch;
   margin-top: var(--space-1);
-  max-width: 28ch;
-  color: var(--ice);
+  color: var(--ink-soft);
 }
 
 .site-footer h2 {
   margin-bottom: var(--space-1);
-  font-size: var(--text-base);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: 0;
-  color: var(--white);
 }
 
 .site-footer li a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  color: var(--ice);
-  text-underline-offset: 0.25em;
+  min-height: 2.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-decoration: none;
 }
 
 .site-footer li a:hover {
-  color: var(--white);
+  color: var(--blue);
+  text-decoration: underline;
 }
 
 .site-footer__legal {
   margin-top: var(--space-4);
-  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
 }
 
 .site-footer__legal p {
   padding-top: var(--space-2);
-  border-top: 1px solid rgb(224 242 254 / 0.3);
+  border-top: var(--border);
 }
 
 @media (max-width: 47.99rem) {
