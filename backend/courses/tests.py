@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
@@ -150,3 +151,79 @@ class CorsHeaderTests(TestCase):
         response = self.client.get(reverse('course-list'), HTTP_ORIGIN='https://example.com')
         self.assertEqual(response.status_code, 200)
         self.assertNotIn('Access-Control-Allow-Origin', response)
+
+
+class AdminFilterTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.staff = get_user_model().objects.create_superuser('admin', 'admin@example.com', 'secret12345')
+        cls.course = Course.objects.create(name='BCSIT')
+        cls.other_course = Course.objects.create(name='BBA')
+        cls.semester = Semester.objects.create(course=cls.course, number=1)
+        cls.other_semester = Semester.objects.create(course=cls.course, number=2)
+        cls.subject = Subject.objects.create(semester=cls.semester, code='ENG101', name='English')
+        cls.other_subject = Subject.objects.create(
+            semester=cls.other_semester, code='MTH105', name='Mathematics-I',
+        )
+        cls.notes = Resource.objects.create(
+            subject=cls.subject, title='Unit 1 Notes', type='notes', url='https://example.com/notes.pdf',
+        )
+        cls.question = Resource.objects.create(
+            subject=cls.other_subject, title='Model Question', type='question', url='https://example.com/q.pdf',
+        )
+
+    def setUp(self):
+        self.client.force_login(self.staff)
+
+    def test_resource_list_filters_by_type(self):
+        response = self.client.get(
+            reverse('admin:courses_resource_changelist'), {'type__exact': 'notes'},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Unit 1 Notes')
+        self.assertNotContains(response, 'Model Question')
+
+    def test_resource_list_filters_by_course_and_semester(self):
+        response = self.client.get(
+            reverse('admin:courses_resource_changelist'),
+            {
+                'subject__semester__course__id__exact': self.course.id,
+                'subject__semester__id__exact': self.semester.id,
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Unit 1 Notes')
+        self.assertNotContains(response, 'Model Question')
+
+    def test_subject_list_filters_by_course_and_semester(self):
+        response = self.client.get(
+            reverse('admin:courses_subject_changelist'),
+            {
+                'semester__course__id__exact': self.course.id,
+                'semester__id__exact': self.semester.id,
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'ENG101')
+        self.assertNotContains(response, 'MTH105')
+
+    def test_semester_list_filters_by_course(self):
+        response = self.client.get(
+            reverse('admin:courses_semester_changelist'),
+            {'course__id__exact': self.course.id},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'BCSIT')
+
+    def test_admin_can_add_resource(self):
+        response = self.client.post(
+            reverse('admin:courses_resource_add'),
+            {
+                'subject': self.subject.id,
+                'title': 'New Syllabus',
+                'type': 'syllabus',
+                'url': 'https://example.com/new.pdf',
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(Resource.objects.filter(title='New Syllabus', type='syllabus').exists())

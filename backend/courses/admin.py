@@ -27,6 +27,6 @@ class SubjectAdmin(admin.ModelAdmin):
 @admin.register(Resource)
 class ResourceAdmin(admin.ModelAdmin):
     list_display = ('id', 'title', 'type', 'subject', 'created_at')
-    list_filter = ('type', 'subject__semester__course')
+    list_filter = ('type', 'subject__semester__course', 'subject__semester')
     list_select_related = ('subject', 'subject__semester', 'subject__semester__course')
     search_fields = ('title', 'subject__code', 'subject__name')
