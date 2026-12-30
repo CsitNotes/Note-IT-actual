@@ -12,7 +12,15 @@ const NAV = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const menuId = useId()
-  const { status, user } = useAuth()
+  const { status, user, logout } = useAuth()
+  const [signingOut, setSigningOut] = useState(false)
+
+  async function handleLogout() {
+    setSigningOut(true)
+    await logout()
+    setSigningOut(false)
+    setOpen(false)
+  }
 
   // Escape closes the menu.
   useEffect(() => {
@@ -78,11 +86,24 @@ export default function Header() {
                     <Link to="/admin/notes">Add a note</Link>
                   </li>
                 )}
-                {user?.name && (
+                {user?.username && (
                   <li>
-                    <span className="site-nav__user">{user.name}</span>
+                    <span className="site-nav__user">
+                      <span className="visually-hidden">Signed in as </span>
+                      {user.username}
+                    </span>
                   </li>
                 )}
+                <li>
+                  <button
+                    type="button"
+                    className="site-nav__signout"
+                    onClick={handleLogout}
+                    disabled={signingOut}
+                  >
+                    {signingOut ? 'Signing out…' : 'Sign out'}
+                  </button>
+                </li>
               </>
             )}
             {status !== 'loading' && status !== 'signedIn' && (

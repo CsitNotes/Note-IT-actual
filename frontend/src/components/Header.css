@@ -129,6 +129,32 @@
   font-weight: 600;
 }
 
+.site-nav__signout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-nav__signout:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.site-nav__signout:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 @media (min-width: 48rem) {
   .site-nav__account {
     display: flex;
@@ -142,5 +168,18 @@
   .site-nav__account .site-nav__cta {
     min-height: 2.75rem;
     margin: 0;
+  }
+
+  .site-nav__signout {
+    width: auto;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 2px solid var(--blue);
+    border-radius: var(--radius-control);
+  }
+
+  .site-nav__signout:hover {
+    background: var(--ice);
+    text-decoration: none;
   }
 }

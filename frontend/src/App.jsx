@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
+import RequireAuth from './auth/RequireAuth'
 import ErrorBoundary from './components/ErrorBoundary'
 import Layout from './components/Layout'
 import AdminNotes from './pages/AdminNotes'
@@ -23,7 +24,14 @@ export default function App() {
             <Route path="courses/:slug/semester/:number" element={<SubjectList />} />
             <Route path="sign-in" element={<SignIn />} />
             <Route path="sign-up" element={<SignUp />} />
-            <Route path="admin/notes" element={<AdminNotes />} />
+            <Route
+              path="admin/notes"
+              element={
+                <RequireAuth>
+                  <AdminNotes />
+                </RequireAuth>
+              }
+            />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

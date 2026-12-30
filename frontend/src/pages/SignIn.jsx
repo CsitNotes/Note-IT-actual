@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { signIn } from '../api/auth'
 import { useAuth } from '../auth/useAuth'
 import { Notice, PasswordField, TextField } from '../components/forms/Fields'
@@ -14,7 +14,9 @@ const MESSAGES = {
 
 export default function SignIn() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { refresh } = useAuth()
+  const from = location.state?.from
 
   const form = useForm({
     initial: { login: '', password: '' },
@@ -23,7 +25,8 @@ export default function SignIn() {
     submit: async (values) => {
       await signIn(values)
       await refresh()
-      navigate('/')
+      // Return to the page that sent the visitor here, if there was one.
+      navigate(typeof from === 'string' && from.startsWith('/') ? from : '/', { replace: true })
     },
   })
   const busy = form.status === 'submitting'
