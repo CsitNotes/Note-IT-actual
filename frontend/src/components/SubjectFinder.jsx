@@ -26,19 +26,16 @@ export default function SubjectFinder({ compact = false }) {
   const matches = searching ? searchSubjects(query) : []
   const rows = searching ? matches.slice(0, LIMIT) : compact ? [] : DEFAULT_ROWS
 
-  let status = compact ? '' : 'Showing BCSIT semester 1.'
+  let status = compact ? '' : 'Showing BCSIT semester 1'
   if (searching) {
     status =
       matches.length === 0
-        ? 'No subjects found.'
-        : `${matches.length} ${matches.length === 1 ? 'subject' : 'subjects'} found.`
+        ? 'No subjects found'
+        : `${matches.length} ${matches.length === 1 ? 'subject' : 'subjects'} found`
   }
 
   return (
     <section className={compact ? 'finder finder--compact' : 'finder'} aria-labelledby={`${inputId}-title`}>
-      <span className="finder__tab" aria-hidden="true">
-        Index
-      </span>
       <h2 id={`${inputId}-title`} className={compact ? 'visually-hidden' : 'finder__title'}>
         Find a subject
       </h2>
@@ -48,13 +45,13 @@ export default function SubjectFinder({ compact = false }) {
           Search subjects by name or code
         </label>
         <span className="finder__icon">
-          <Icon name="search" />
+          <Icon name="search" size={18} />
         </span>
         <input
           id={inputId}
           type="search"
           autoComplete="off"
-          placeholder="Subject name or code"
+          placeholder="Name or code"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-describedby={statusId}

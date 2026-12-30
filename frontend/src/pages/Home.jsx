@@ -43,7 +43,8 @@ export default function Home() {
         <div className="wrap hero__grid">
           <div className="hero__copy">
             <h1 id="hero-title">
-              BCSIT and BBA study material, <span className="hero__mark">by semester.</span>
+              BCSIT and BBA study material,{' '}
+              <span className="hero__mark">better organised.</span>
             </h1>
             <p className="hero__lede">
               Notes, syllabus and past questions for Pokhara University courses, with each subject
@@ -52,11 +53,11 @@ export default function Home() {
             <div className="hero__actions">
               <Link className="btn btn--primary" to={COURSES.bcsit.path}>
                 Open BCSIT
-                <Icon name="arrow" size={16} />
+                <Icon name="arrow" size={18} />
               </Link>
               <Link className="btn" to={COURSES.bba.path}>
                 Open BBA
-                <Icon name="arrow" size={16} />
+                <Icon name="arrow" size={18} />
               </Link>
             </div>
           </div>

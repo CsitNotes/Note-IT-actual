@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import './Header.css'
 
@@ -13,6 +13,7 @@ const NAV = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  const { pathname, hash } = useLocation()
   const { status, user, logout } = useAuth()
   const [signingOut, setSigningOut] = useState(false)
 
@@ -62,11 +63,20 @@ export default function Header() {
           }}
         >
           <ul>
-            {NAV.map((item) => (
-              <li key={item.label}>
-                <Link to={item.to}>{item.label}</Link>
-              </li>
-            ))}
+            {NAV.map((item) => {
+              const active =
+                (item.to === '/courses' && pathname.startsWith('/courses')) ||
+                (item.to === '/#resources' && pathname === '/' && hash === '#resources') ||
+                (item.to === '/#how-it-works' && pathname === '/' && hash === '#how-it-works') ||
+                (item.to === '/feedback' && pathname === '/feedback')
+              return (
+                <li key={item.label}>
+                  <Link to={item.to} aria-current={active ? 'page' : undefined}>
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
 
           <ul className="site-nav__account" aria-label="Account">
@@ -76,7 +86,7 @@ export default function Header() {
                   className="skeleton"
                   role="status"
                   aria-label="Checking sign-in"
-                  style={{ width: '9rem', height: '2.5rem' }}
+                  style={{ width: '9rem', height: '2.75rem' }}
                 />
               </li>
             )}
@@ -109,14 +119,18 @@ export default function Header() {
             )}
             {status !== 'loading' && status !== 'signedIn' && (
               <>
-                <li>
-                  <Link to="/sign-in">Sign in</Link>
-                </li>
-                <li>
-                  <Link className="btn btn--primary site-nav__cta" to="/sign-up">
-                    Sign up
-                  </Link>
-                </li>
+                {pathname !== '/sign-in' && (
+                  <li>
+                    <Link to="/sign-in">Sign in</Link>
+                  </li>
+                )}
+                {pathname !== '/sign-up' && (
+                  <li>
+                    <Link className="btn site-nav__cta" to="/sign-up">
+                      Sign up
+                    </Link>
+                  </li>
+                )}
               </>
             )}
           </ul>

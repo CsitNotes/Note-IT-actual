@@ -4,7 +4,7 @@ import { ApiError, NotFoundError } from './errors'
 export const RESOURCE_TYPES = [
   { value: 'notes', label: 'Notes' },
   { value: 'syllabus', label: 'Syllabus' },
-  { value: 'question', label: 'Past Questions' },
+  { value: 'question', label: 'Past questions' },
 ]
 
 // GET /api/subjects/{subject_id}/resources/?type=...

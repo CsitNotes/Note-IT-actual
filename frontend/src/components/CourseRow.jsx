@@ -39,7 +39,7 @@ export default function CourseRow({ course }) {
         )}
       </span>
       <span className="course-row__go" aria-hidden="true">
-        <Icon name="arrow" size={22} />
+        <Icon name="arrow" size={18} />
       </span>
     </Link>
   )

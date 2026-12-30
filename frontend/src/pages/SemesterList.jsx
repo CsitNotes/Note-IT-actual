@@ -62,12 +62,12 @@ export default function SemesterList() {
           <>
             <h2 className="catalog__heading">Choose a semester</h2>
             <ul className="sem-cards">
-              {course.semesters.map((sem, i) => (
-                <li key={sem.number} className="sem-card" style={{ '--i': i }}>
+              {course.semesters.map((sem) => (
+                <li key={sem.number} className="sem-card">
                   <Link to={semesterPath(course.path, sem.number)}>
                     <span className="sem-card__title">Semester {sem.number}</span>
                     <span className="sem-card__go" aria-hidden="true">
-                      <Icon name="arrow" size={20} />
+                      <Icon name="arrow" size={18} />
                     </span>
                   </Link>
                 </li>

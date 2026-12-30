@@ -1,34 +1,35 @@
 /* Note-IT design tokens and base styles */
 :root {
-  /* Brand: navy ink, Mediterranean blue and a small amount of Kihada yellow */
-  --navy: #102f44;
+  /* Brand: Twilight Blue, Mediterranean Blue, Deep Sky Blue and Kihada Yellow */
+  --navy: #0c3854;
   --blue: #186a9e;
-  --blue-dark: #0f547e;
+  --blue-dark: #145a87;
+  --sky: #38bdf8;
   --yellow: #fde047;
-  --sky: #3d8fbe;
-  --ice: #edf1f2;
+  --yellow-hover: #facc15;
+  --ice: #e0f2fe;
+  --paper: #f5fbfe;
+  --white: #ffffff;
 
-  /* Paper and ink */
-  --paper: #f7f5ef;
-  --surface: #fffdf9;
-  --raised: #efede6;
-  --white: #fffdf9;
-  --ink: #162b38;
-  --ink-soft: #40525d;
-  --ink-muted: #5f6d75;
-  --line: rgb(22 43 56 / 0.14);
-  --line-strong: rgb(22 43 56 / 0.26);
-
-  /* Roles */
+  /* Surfaces and text */
+  --surface: var(--white);
+  --raised: #eaf5fc;
+  --ink: var(--navy);
+  --ink-soft: #2f5570;
+  --ink-muted: #3f5f78;
   --text: var(--ink);
   --text-muted: var(--ink-muted);
+  --line: rgb(12 56 84 / 0.14);
+  --line-strong: #64879d;
+
+  /* Roles */
   --action: var(--blue);
+  --accent: var(--yellow);
   --focus: var(--blue);
   --danger: #a12622;
 
-  /* Type */
-  --font: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  /* Type: one system font stack */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
@@ -43,20 +44,21 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --page: 72rem;
 
-  /* Radii: inner = outer - padding, never below 4px */
-  --radius-outer: 16px;
+  /* Radii: inner = outer - padding, never below 0 */
+  --radius-outer: 12px;
   --radius-control: 8px;
+  --radius-inner: 4px;
 
   /* Borders and depth */
   --border: 1px solid var(--line);
-  --shadow-lift: 0 1px 2px rgb(22 43 56 / 0.04), 0 14px 36px rgb(22 43 56 / 0.07);
-  --shadow-float: 0 18px 44px rgb(22 43 56 / 0.12);
+  --shadow-lift: 0 1px 2px rgb(12 56 84 / 0.06), 0 8px 24px rgb(12 56 84 / 0.08);
+  --shadow-float: 0 2px 4px rgb(12 56 84 / 0.08), 0 16px 32px rgb(12 56 84 / 0.14);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   font-family: var(--font);
   font-size: 100%;
   line-height: 1.55;
-  color: var(--ink);
+  color: var(--navy);
   background: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -76,7 +78,7 @@ body {
   margin: 0;
   min-width: 320px;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--navy);
   font-family: var(--font);
   font-size: var(--text-base);
 }
@@ -93,26 +95,28 @@ ol {
 h1,
 h2,
 h3 {
-  color: var(--ink);
-  font-family: var(--font-display);
+  color: var(--navy);
+  font-family: var(--font);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 5.5vw, 4rem);
-  line-height: 1.02;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
 }
 
 h3 {
-  font-size: 1.375rem;
-  line-height: 1.2;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -138,7 +142,7 @@ img {
 /* Focus: always visible for keyboard users */
 :focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
   border-radius: 3px;
 }
 
@@ -154,7 +158,7 @@ img {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-control);
   background: var(--navy);
-  color: var(--surface);
+  color: var(--white);
   font-weight: 500;
   text-decoration: none;
 }
@@ -170,38 +174,43 @@ img {
   padding-inline: var(--gutter);
 }
 
-/* Buttons */
+/* Buttons: blue outline secondary, yellow primary with navy text */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.65rem 1.15rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--blue);
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--ink);
+  color: var(--blue);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color 150ms var(--ease),
     border-color 150ms var(--ease),
     color 150ms var(--ease),
-    transform 120ms var(--ease);
+    scale 150ms var(--ease);
 }
 
-.btn:hover {
-  border-color: var(--ink-soft);
-  background: var(--raised);
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--blue);
+    background: var(--ice);
+    color: var(--blue-dark);
+  }
 }
 
 .btn:active {
-  transform: scale(0.98);
+  background: var(--ice);
+  scale: 0.98;
 }
 
 .btn[disabled],
@@ -212,15 +221,21 @@ img {
 }
 
 .btn--primary {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: var(--surface);
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--navy);
 }
 
-.btn--primary:hover {
-  border-color: #0a2537;
-  background: #0a2537;
-  color: var(--surface);
+@media (hover: hover) {
+  .btn--primary:hover {
+    border-color: var(--yellow-hover);
+    background: var(--yellow-hover);
+    color: var(--navy);
+  }
+}
+
+.btn--primary:active {
+  background: var(--yellow-hover);
 }
 
 .num {
@@ -242,8 +257,8 @@ img {
 /* Loading placeholder: static so loading never pulses or shimmers */
 .skeleton {
   display: inline-block;
-  border-radius: 6px;
-  background: var(--raised);
+  border-radius: var(--radius-control);
+  background: var(--ice);
 }
 
 @media (prefers-reduced-motion: reduce) {

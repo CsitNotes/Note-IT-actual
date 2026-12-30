@@ -27,8 +27,9 @@ function Loading() {
     <div className="course-cards" role="status" aria-label="Loading courses">
       {[0, 1].map((i) => (
         <div key={i} className="course-card course-card--loading">
+          <span className="skeleton" style={{ width: '3.5rem', height: '0.25rem' }} />
           <span className="skeleton" style={{ width: '45%', height: '3rem' }} />
-          <span className="skeleton" style={{ width: '70%', height: '1.25rem' }} />
+          <span className="skeleton" style={{ width: '70%', height: '1.125rem' }} />
           <span className="skeleton" style={{ width: '100%', height: '6rem' }} />
         </div>
       ))}
@@ -36,17 +37,13 @@ function Loading() {
   )
 }
 
-function CourseCard({ course, index }) {
+function CourseCard({ course }) {
   const { slug, short, fullName, path, semesterCount } = course
   const copy = COPY[slug]
   const years = semesterCount % 2 === 0 ? semesterCount / 2 : null
 
   return (
-    <article
-      className={`course-card course-card--${slug}`}
-      aria-labelledby={`course-${slug}`}
-      style={{ '--i': index }}
-    >
+    <article className={`course-card course-card--${slug}`} aria-labelledby={`course-${slug}`}>
       <h2 id={`course-${slug}`} className="course-card__name">
         {short}
       </h2>
@@ -58,20 +55,16 @@ function CourseCard({ course, index }) {
         {years !== null && (
           <div className="course-card__stat">
             <dt>years</dt>
-            <dd>
-              {years}
-            </dd>
+            <dd>{years}</dd>
           </div>
         )}
         <div className="course-card__stat">
           <dt>semesters</dt>
-          <dd>
-            {semesterCount}
-          </dd>
+          <dd>{semesterCount}</dd>
         </div>
       </dl>
 
-      <Link className="btn btn--primary course-card__open" to={path}>
+      <Link className="btn course-card__open" to={path}>
         Open {short}
         <span className="course-card__arrow">
           <Icon name="arrow" size={18} />
@@ -92,7 +85,9 @@ export default function CourseList() {
           <div>
             <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Courses' }]} />
             <h1>Courses</h1>
-            <p className="catalog__lede">Open a programme to see its eight semesters, or search by subject name or code.</p>
+            <p className="catalog__lede">
+              BCSIT and BBA each run eight semesters. Open one, or search by subject name or code.
+            </p>
           </div>
           {isLocalData && <SubjectFinder compact />}
         </div>
@@ -105,8 +100,8 @@ export default function CourseList() {
         )}
         {courses.length > 0 && (
           <div className="course-cards">
-            {courses.map((c, i) => (
-              <CourseCard key={c.slug} course={c} index={i} />
+            {courses.map((c) => (
+              <CourseCard key={c.slug} course={c} />
             ))}
           </div>
         )}

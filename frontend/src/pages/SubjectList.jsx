@@ -76,8 +76,8 @@ export default function SubjectList() {
         {sem && sem.subjects.length === 0 && <p>No subjects are listed for this semester yet.</p>}
         {sem && sem.subjects.length > 0 && (
           <ul className="subject-list">
-            {sem.subjects.map((s, i) => (
-              <li key={s.id} className="subject-row" style={{ '--i': Math.min(i, 10) }}>
+            {sem.subjects.map((s) => (
+              <li key={s.id} className="subject-row">
                 <Link className="subject-row__link" to={subjectPath(sem.course.path, sem.number, s.id)}>
                   <span className="subject-row__code num">{s.code}</span>
                   <span className="subject-row__text">

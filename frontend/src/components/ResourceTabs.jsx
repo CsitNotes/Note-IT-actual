@@ -106,8 +106,8 @@ export default function ResourceTabs({ subjectId, subjectName, backTo }) {
 
         {state.status === 'ready' && resources.length > 0 && (
           <ul className="resource-list">
-            {resources.map((resource, i) => (
-              <li key={resource.id} className="resource-item" style={{ '--i': i }}>
+            {resources.map((resource) => (
+              <li key={resource.id} className="resource-item">
                 <div className="resource-item__text">
                   <a
                     className="resource-item__link"

@@ -5,7 +5,7 @@ const PATHS = {
   close: 'M6 6l12 12M18 6L6 18',
 }
 
-export default function Icon({ name, size = 20 }) {
+export default function Icon({ name, size = 18 }) {
   return (
     <svg
       width={size}
