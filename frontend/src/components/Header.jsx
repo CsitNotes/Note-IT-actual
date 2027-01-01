@@ -92,6 +92,9 @@ export default function Header() {
             )}
             {status === 'signedIn' && (
               <>
+                <li>
+                  <Link to="/dashboard">My shelf</Link>
+                </li>
                 {user?.isAdmin && (
                   <li>
                     <Link to="/admin/notes">Add a note</Link>

@@ -5,6 +5,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import Layout from './components/Layout'
 import AdminNotes from './pages/AdminNotes'
 import CourseList from './pages/CourseList'
+import Dashboard from './pages/Dashboard'
 import Feedback from './pages/Feedback'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -30,6 +31,14 @@ export default function App() {
             />
             <Route path="sign-in" element={<SignIn />} />
             <Route path="sign-up" element={<SignUp />} />
+            <Route
+              path="dashboard"
+              element={
+                <RequireAuth>
+                  <Dashboard />
+                </RequireAuth>
+              }
+            />
             <Route
               path="feedback"
               element={

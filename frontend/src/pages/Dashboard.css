@@ -1,0 +1,312 @@
+.shelf {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.shelf__nav {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 14.5rem;
+  padding: 1.25rem 0.875rem;
+  background: var(--navy);
+  color: var(--ice);
+}
+
+.shelf__nav a,
+.shelf__nav button {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ice);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.shelf__nav a:hover,
+.shelf__nav button:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.shelf__nav a[aria-current='page'] {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--white);
+}
+
+.shelf__nav :focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.shelf__nav .shelf__brand {
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+  padding: 0 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.shelf__brand img {
+  flex: none;
+  padding: 4px;
+  border-radius: 9px;
+  background: var(--white);
+}
+
+.shelf__account {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.shelf__user {
+  padding: 0 1rem 0.25rem;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+
+.shelf__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+  padding: 2.25rem var(--gutter) 3.5rem;
+}
+
+.shelf__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.shelf__head h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.shelf__head p {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+}
+
+.shelf__head .finder {
+  position: relative;
+  z-index: 2;
+  width: min(26rem, 100%);
+}
+
+.shelf__pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.shelf__seg {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: var(--radius-outer);
+  background: var(--ice);
+}
+
+.shelf__seg--wide {
+  flex: 1 1 30rem;
+}
+
+.shelf__seg button {
+  flex: 1 0 auto;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.shelf__seg button[aria-pressed='true'] {
+  background: var(--white);
+  box-shadow: 0 1px 3px rgb(12 56 84 / 0.18);
+  font-weight: 600;
+}
+
+/* Books keep a 3:4 shape. Each one carries its piece of the shelf below it. */
+.shelf__books {
+  --gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(10.25rem, 12vw, 15rem), 1fr));
+  gap: 40px var(--gap);
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+}
+
+.shelf__books li {
+  position: relative;
+}
+
+.shelf__books li::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: calc(var(--gap) / -2);
+  left: calc(var(--gap) / -2);
+  height: 9px;
+  border-bottom: 4px solid oklch(68% 0.045 248);
+  background: oklch(80% 0.035 245);
+}
+
+.book,
+.shelf__book-skeleton {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px 12px 12px 4px;
+}
+
+.shelf__book-skeleton {
+  display: block;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 18px 14px 16px 26px;
+  background: var(--cover);
+  box-shadow:
+    inset 9px 0 0 rgb(0 0 0 / 0.18),
+    inset 10px 0 0 rgb(255 255 255 / 0.18),
+    var(--shadow-lift);
+  color: var(--white);
+  text-decoration: none;
+  transition: filter 150ms var(--ease);
+}
+
+.book:hover {
+  color: var(--white);
+  filter: brightness(1.12);
+}
+
+.book:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.book--computing {
+  --cover: oklch(45% 0.13 250);
+}
+
+.book--maths {
+  --cover: oklch(34% 0.11 265);
+}
+
+.book--english {
+  --cover: oklch(48% 0.09 220);
+}
+
+.book--other {
+  --cover: oklch(30% 0.055 240);
+}
+
+.book__name {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.book__art {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  opacity: 0.5;
+}
+
+.book__code {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.shelf__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+@media (max-width: 47.5rem) {
+  .shelf {
+    flex-direction: column;
+  }
+
+  .shelf__nav {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    padding: 0.625rem 0.75rem;
+    overflow-x: auto;
+  }
+
+  .shelf__nav .shelf__brand {
+    flex: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shelf__brand span,
+  .shelf__user {
+    display: none;
+  }
+
+  .shelf__account {
+    margin: 0;
+  }
+
+  .shelf__main {
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .shelf__head .finder {
+    width: 100%;
+  }
+
+  .shelf__books {
+    --gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
+  }
+
+  .book__name {
+    font-size: 0.95rem;
+  }
+
+  .book__code {
+    font-size: 1.4rem;
+  }
+}

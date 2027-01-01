@@ -24,6 +24,8 @@ function ScrollManager() {
 export default function Layout() {
   const { pathname } = useLocation()
   const isAuthPage = pathname === '/sign-in' || pathname === '/sign-up'
+  // The dashboard has its own sidebar, so it drops the site header and footer too.
+  const isBare = isAuthPage || pathname === '/dashboard'
 
   return (
     <>
@@ -31,11 +33,11 @@ export default function Layout() {
         Skip to content
       </a>
       <ScrollManager />
-      {!isAuthPage && <Header />}
+      {!isBare && <Header />}
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      {!isAuthPage && <Footer />}
+      {!isBare && <Footer />}
     </>
   )
 }
